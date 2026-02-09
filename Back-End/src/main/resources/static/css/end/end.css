@@ -1,0 +1,248 @@
+:root {
+    --primary-pink: #d69add;
+    --soft-pink: #fdf2f8;
+    --chocolate: #4a2c2a;
+    --white: #ffffff;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* overflow-y: auto; Permite rolar se a tela for pequena */
+    margin: 0;
+    font-family: 'Fredoka', sans-serif; /* Garantindo a fonte */
+}
+
+/* Fundo com Castelo */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0; /* Cobre tudo */
+    background-image: url('/img/banner4.webp'); /* Verifique se o caminho está certo */
+    background-size: cover;
+
+    /* CORREÇÃO 1: Foca no topo da imagem para mostrar o castelo */
+    background-position: top center;
+
+    filter: blur(4px);
+    z-index: -1;
+}
+
+.thank-you-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* O Retângulo de Vidro */
+.content-wrapper {
+    background-color: rgba(0, 0, 0, 0.5); /* Um pouco mais escuro para contraste */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    gap: 40px;
+
+    width: 100%;
+    max-width: 950px;
+
+    /* CORREÇÃO 2: Removemos o max-height fixo! */
+    /* Isso permite que a caixa cresça o quanto for necessário */
+    height: auto;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+}
+
+/* --- Coluna da Esquerda (Texto) --- */
+.message-col {
+    flex: 1.2; /* Ocupa um pouco mais de espaço que o gato */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.success-header {
+    margin-bottom: 20px;
+}
+
+.success-icon {
+    font-size: 3rem;
+    color: #2ecc71; /* Verde Check */
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounceIn 0.8s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.message-col h1 {
+    font-family: 'Fredoka', sans-serif; /* Fonte cursiva para o título */
+    color: var(--white);
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+/* Alerta do WhatsApp */
+.whatsapp-alert {
+    background-color: rgba(37, 211, 102, 0.15);
+    border-left: 4px solid #25D366;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    color: var(--white);
+}
+
+.whatsapp-alert i {
+    font-size: 2rem;
+    color: #25D366;
+}
+
+.whatsapp-alert p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Resumo do Pedido */
+.order-summary-box {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.order-summary-box h3 {
+    font-size: 1rem;
+    color: var(--white);
+    margin: 0 0 10px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+    padding-bottom: 5px;
+}
+
+.final-list {
+    max-height: 120px; /* Lista rolável se tiver muitos bolos */
+    overflow-y: auto;
+    margin-bottom: 10px;
+    padding-right: 5px;
+}
+
+/* Estilizando a barra de rolagem da lista */
+.final-list::-webkit-scrollbar { width: 5px; }
+.final-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 5px; }
+
+.final-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 8px;
+}
+
+.final-total {
+    text-align: right;
+    font-weight: bold;
+    color: var(--primary-pink);
+    font-size: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 10px;
+}
+
+/* Volte Sempre e Botão */
+.come-back {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--primary-pink);
+    margin-bottom: 15px;
+    margin-top: 0;
+    font-weight: normal;
+}
+
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--chocolate);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    width: fit-content; /* O botão ocupa apenas o espaço necessário */
+}
+
+.btn-home:hover {
+    background-color: var(--primary-pink);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(214, 154, 221, 0.4);
+}
+
+/* --- Coluna da Direita (Gato) --- */
+.mascot-col {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CORREÇÃO 3: Controle rígido do tamanho do gato */
+.cat-svg {
+    width: 100%;
+    max-width: 320px;  /* Tamanho ideal */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3)); /* Sombra no gato */
+}
+
+/* Responsividade (Celulares) */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column-reverse; /* Gato em cima, texto embaixo */
+        padding: 30px 20px;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .message-col {
+        align-items: center; /* Centraliza itens na vertical no mobile */
+    }
+
+    .whatsapp-alert {
+        text-align: left; /* Mantém texto do zap legível */
+    }
+
+    .final-item {
+        text-align: left;
+    }
+
+    .mascot-col {
+        width: 100%;
+        max-width: 200px; /* Gato menor no celular */
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolos Recheados | Amorinha Cake</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- CSS Existentes (Reutilizando para consistência) -->
+    <link rel="stylesheet" href="CSS/Menu.css">
+    <link rel="stylesheet" href="Back-End/src/main/resources/static/css/GeneralCSS.css">
+    <link rel="stylesheet" href="CSS/ContactSection.css">
+    <!-- CSS Específico da Categoria -->
+    <link rel="stylesheet" href="CSS category/category.css">
+</head>
+<body>
+
+    <!-- Header (Igual ao Index) -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="Back-End/src/main/resources/static/html/index.html" class="logo-area" style="text-decoration: none;">
+                <span class="logo-text">Amorinha Cake</span>
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Pesquisar nesta categoria...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-icons">
+                <a href="#" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="badge">0</span></a>
+                <a href="login.html" class="icon-link"><i class="fas fa-user-circle"></i><span>Entrar</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Submenu -->
+    <nav class="category-nav">
+        <ul class="nav-list">
+            <li><a href="Back-End/src/main/resources/static/html/index.html#aniversario">Bolos de Aniversário</a></li>
+            <li><a href="Back-End/src/main/resources/static/html/index.html#tradicionais">Bolos Tradicionais</a></li>
+            <li><a href="#" class="active">Bolos Recheados</a></li> <!-- Ativo -->
+            <li><a href="#">Docinhos Gourmet</a></li>
+            <li><a href="#">Salgados</a></li>
+            <li><a href="#">Bentô Cake</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo da Categoria -->
+    <main class="category-content">
+        <div class="container">
+            
+            <!-- Título e Filtro -->
+            <div class="category-header">
+                <h1 class="page-title">BOLOS RECHEADOS</h1>
+                
+                <div class="sort-wrapper">
+                    <label for="sort-select">Ordenar por:</label>
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="relevance">Recentes</option>
+                        <option value="price-asc">Preço: Baixo -> Alto</option>
+                        <option value="price-desc">Preço: Alto -> Baixo</option>
+                        <option value="name-asc">Nome: A-Z</option>
+                        <option value="name-desc">Nome: Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos (Preenchido via JS) -->
+            <div id="products-grid" class="products-grid">
+                <!-- Os cards serão injetados aqui -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+<footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Amorinha Cake</h3>
+                <p>Transformando a criatividade em ingredientes simples em memórias doces.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="#">Bolos</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Forma de Pagamento</h3>
+                <ul>
+                    <li>
+                        <a href="#">
+                            Pix <img src ="Img/Footer/pix.svg">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Siga-nos</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Amorinha Cake. Todos os direitos reservados.</p>
+
+            <p class="developer-credit">
+                Desenvolvido por: Igor Cauan
+                <a href="https://www.instagram.com/igorcauan1/?next=%2F" target="_blank" aria-label="Instagram do Desenvolvedor">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="JS/category/category.js"></script>
+</body>
+</html>

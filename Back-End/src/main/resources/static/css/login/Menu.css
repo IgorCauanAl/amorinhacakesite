@@ -1,0 +1,197 @@
+.main-header {
+            background-color: #e8b4f5;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(74, 44, 42, 0.05);
+            position: relative;
+            z-index: 1001;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Logo */
+        .logo-area { display: flex; align-items: center;gap:1em; }
+
+        .logo-img {
+            height: 5em;
+            width: auto;
+            object-fit: cover;
+            border-radius: 3em;
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.4));
+
+
+        }
+
+        #logo{
+            width:4.5em;
+            height:4.5em;
+            object-fit: contain;  
+        }
+
+        /* Barra de Busca */
+        .search-bar {
+            position:relative;
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+            display: flex;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 45px 10px 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 25px;
+            outline: none;
+            font-family: var(--font-main);
+            color: var(--chocolate);
+            font-size: 1rem;
+        }
+        .search-bar input:focus { border-color: var(--primary-pink); }
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-pink);
+            border: none;
+            color: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Ícones do Header */
+        .header-icons { display: flex; gap: 20px; }
+        .icon-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            position: relative;
+            color: var(--chocolate);
+        }
+        .icon-link i { font-size: 1.4rem; margin-bottom: 2px; }
+        .badge {
+            position: absolute;
+            top: -5px; right: 5px;
+            background-color: var(--primary-pink);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: bold;
+        }
+
+        /* Submenu Sticky */
+        .category-nav {
+            background-color: var(--soft-pink);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: transform 0.4s ease-in-out;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .category-nav.hidden-nav { transform: translateY(-100%); }
+        
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 12px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .nav-list a {
+            font-weight: 600;
+            color: var(--chocolate);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+        .nav-list a:hover {
+            background-color: var(--primary-pink);
+            color: var(--white);
+        }
+
+
+        /* =========================================
+   ESTILOS DO DROPDOWN DE BUSCA
+   ========================================= */
+
+/* O container da lista suspensa */
+.search-dropdown {
+    display: none; /* Começa escondido */
+    position: absolute; /* Flutua em relação à barra de busca */
+    top: 110%; /* Fica logo abaixo do input (100% + 10% de margem) */
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    border: 2px solid var(--primary-pink);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(74, 44, 42, 0.15); /* Sombra suave */
+    z-index: 10000 !important; /* Garante que fique acima de outros elementos */
+    max-height: 350px; /* Altura máxima antes de scrollar */
+    overflow-y: auto; /* Adiciona scroll se tiver muitos itens */
+    padding: 10px;
+}
+
+/* Scrollbar personalizada (Barra de rolagem rosa) */
+.search-dropdown::-webkit-scrollbar { width: 6px; }
+.search-dropdown::-webkit-scrollbar-thumb { 
+    background-color: var(--primary-pink); 
+    border-radius: 3px; 
+}
+
+/* Estilo de cada item (Mini Card) na lista */
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 1px solid var(--soft-pink); /* Linha divisória */
+    transition: 0.2s;
+    cursor: pointer;
+    border-radius: 10px;
+}
+.search-item:last-child { border-bottom: none; } /* Remove linha do último */
+.search-item:hover { background-color: var(--soft-pink); } /* Efeito hover */
+
+/* Imagem pequena no dropdown */
+.search-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Deixa a foto redonda */
+    object-fit: cover;
+    border: 2px solid var(--primary-pink);
+}
+
+/* Texto do item */
+.search-item-info { flex: 1; }
+.search-item-info h4 {
+    font-size: 0.95rem;
+    color: var(--chocolate);
+    margin: 0;
+    font-family: var(--font-main);
+}
+.search-item-info span {
+    font-size: 0.9rem;
+    color: var(--primary-pink);
+    font-weight: bold;
+}
+
+/* Mensagem de "Nenhum resultado" */
+.no-results {
+    padding: 15px;
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+}

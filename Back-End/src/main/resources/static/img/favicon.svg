@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" class="cat-svg">
+    <defs><style>.cat-body-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}.cat-dark{fill:#7a4680;}.apron-fill{fill:#ffffff;}.cheek-fill{fill:#ffb7d5;opacity:0.6;}</style></defs>
+    <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+    <g transform="translate(235, 140) rotate(10)"><path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><path d="M0,0 Q-15,-10 -15,10 Q-15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/></g>
+    <ellipse cx="230" cy="150" rx="15" ry="20" class="cat-dark" opacity="0.8"/>
+    <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+    <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+    <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/>
+    <circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+    <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+    <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+    <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/>
+    <line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+    <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/>
+    <path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/>
+    <path d="M100,190 L100,210" class="cat-stroke" stroke-width="3"/><path d="M200,190 L200,210" class="cat-stroke" stroke-width="3"/>
+    <!-- Braço Direito (Original) -->
+    <path d="M180,165 Q200,190 210,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+    <!-- Braço Esquerdo (Novo - Espelhado) -->
+    <path d="M120,165 Q100,190 90,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+</svg>

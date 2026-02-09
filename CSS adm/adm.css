@@ -1,0 +1,244 @@
+/* Variáveis herdadas do GeneralCSS, mas reforçadas aqui */
+:root {
+    --primary-pink: #d69add;
+    --soft-pink: #fdf2f8;
+    --chocolate: #4a2c2a;
+    --white: #ffffff;
+    --gray-border: #ddd;
+    --font-main: 'Fredoka', sans-serif;
+    --font-accent: 'Pacifico', cursive;
+}
+
+body {
+    background-color: var(--soft-pink);
+    font-family: var(--font-main);
+    color: var(--chocolate);
+}
+
+/* Header Admin */
+.admin-header {
+    background-color: #d69add;
+    color: var(--white);
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-link {
+    color: white;
+    
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.logo-link:hover { color: var(--white); }
+
+.admin-title {
+    font-family: var(--font-accent);
+    font-size: 1.5rem;
+    color: white
+}
+
+/* Container Principal */
+.admin-container {
+    padding: 40px 20px;
+    max-width: 800px; /* Mais estreito para focar no form */
+}
+
+/* Cartão do Formulário */
+.admin-card {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(74, 44, 42, 0.08);
+    padding: 40px;
+    border: 1px solid rgba(74, 44, 42, 0.05);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px dashed var(--soft-pink);
+    padding-bottom: 20px;
+}
+
+.card-header h2 {
+    color: var(--chocolate);
+    font-family: var(--font-accent);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.card-header p { color: #666; }
+
+/* Seções do Formulário */
+.form-section {
+    margin-bottom: 30px;
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.form-section h3 {
+    font-size: 1.2rem;
+    color: var(--chocolate);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-section h3 i { color: var(--primary-pink); }
+
+.info-box {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    border-left: 4px solid #ffeeba;
+}
+
+/* Grid de Inputs */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--gray-border);
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: 0.3s;
+    outline: none;
+    background-color: #fff;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 0 3px rgba(214, 154, 221, 0.2);
+}
+
+/* Upload de Imagem Customizado */
+.image-upload-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border: 2px dashed var(--primary-pink);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.image-upload-wrapper:hover { background-color: #fdf2f8; }
+
+.image-upload-wrapper input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.upload-placeholder {
+    text-align: center;
+    color: var(--primary-pink);
+    pointer-events: none;
+}
+
+.upload-placeholder i { font-size: 3rem; margin-bottom: 10px; }
+
+.image-preview {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hidden { display: none; }
+
+/* Botões */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: "Fredoka", sans-serif;
+}
+
+.btn-primary {
+    background-color: var(--primary-pink);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 10px rgba(214, 154, 221, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #c48acb;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ccc;
+    color: #666;
+}
+
+.btn-secondary:hover {
+    background-color: #eee;
+    color: #333;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-actions { flex-direction: column-reverse; }
+    .btn-primary, .btn-secondary { width: 100%; }
+}

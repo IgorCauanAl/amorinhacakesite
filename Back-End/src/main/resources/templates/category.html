@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${categoryName} + ' | Amorinha Cake'"></title>
+    <link rel="icon" th:href="@{/img/favicon.svg}" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/page_principal/Menu.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/cart.css}">
+    <link rel="stylesheet" th:href="@{/css/GeneralCSS.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/ContactSection.css}">
+    <link rel="stylesheet" th:href="@{/css/category/category.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/notification.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/menu :: menu}"></div>
+<div th:replace="~{fragments/menu :: submenu}"></div>
+
+<div class="category-background-wrapper">
+    <main class="category-content">
+        <div class="container">
+
+            <div class="category-header">
+                <h1 class="page-title" th:text="${categoryName}"></h1>
+
+                <div class="sort-wrapper">
+                    <label for="sort-select">Ordenar por:</label>
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="relevance" th:selected="${sort == 'relevance'}">Recentes</option>
+                        <option value="price-asc" th:selected="${sort == 'price-asc'}">Preço: Baixo -> Alto</option>
+                        <option value="price-desc" th:selected="${sort == 'price-desc'}">Preço: Alto -> Baixo</option>
+                        <option value="name-asc" th:selected="${sort == 'name-asc'}">Nome: A-Z</option>
+                        <option value="name-desc" th:selected="${sort == 'name-desc'}">Nome: Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="products-grid" class="products-grid">
+                <div th:each="cake : ${cakes.content}" class="product-card" th:attr="data-cake-id=${cake.id}">
+                    <div class="card-image">
+                        <a th:href="@{'/product/' + ${cake.id}}">
+                            <img th:src="@{'/uploads/' + ${cake.photoPath}}" th:alt="${cake.name}">
+                        </a>
+                        <div class="hover-overlay">
+                            <a th:href="@{'/product/' + ${cake.id}}" class="btn-overlay btn-view" title="Ver detalhes">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button class="btn-overlay btn-add-cart" title="Adicionar ao Carrinho">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-name" th:text="${cake.name}">Nome do Bolo</h3>
+                        <p class="product-price" th:text="${'R$ ' + #numbers.formatDecimal(cake.price, 1, 'POINT', 2, 'COMMA')}">R$ 00,00</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-add-cart-main">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <div th:if="${cakes.content.empty}" class="no-products-message">
+                    <p>Oops! Parece que ainda não há bolos nesta categoria. Volte em breve!</p>
+                </div>
+            </div>
+            <div class="pagination-wrapper" th:if="${cakes.totalPages > 1}">
+                <nav aria-label="Navegação de página">
+                    <ul class="pagination">
+
+                        <li class="page-item" th:classappend="${!cakes.hasPrevious()} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{''(page=${cakes.number - 1}, sort=${sort}, type=${categoryType})}"
+                               th:if="${cakes.hasPrevious()}"
+                               aria-label="Anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                            <span class="page-link disabled-btn" th:unless="${cakes.hasPrevious()}">
+                                    <i class="fas fa-chevron-left"></i>
+                                </span>
+                        </li>
+
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, cakes.totalPages - 1)}">
+                            <a class="page-link"
+                               th:href="@{''(page=${i}, sort=${sort}, type=${categoryType})}"
+                               th:text="${i + 1}"
+                               th:classappend="${i == cakes.number} ? 'active' : ''">
+                                1
+                            </a>
+                        </li>
+
+                        <li class="page-item" th:classappend="${!cakes.hasNext()} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{''(page=${cakes.number + 1}, sort=${sort}, type=${categoryType})}"
+                               th:if="${cakes.hasNext()}"
+                               aria-label="Próximo">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <span class="page-link disabled-btn" th:unless="${cakes.hasNext()}">
+                                    <i class="fas fa-chevron-right"></i>
+                                </span>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div> </main>
+</div> <div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/category/category.js}"></script>
+<script th:src="@{/js/cart/cart.js}"></script>
+<script th:src="@{/js/search/search.js}"></script>
+<script th:src="@{/js/scroll-menu.js}"></script>
+<script>
+    document.querySelectorAll('.btn-add-cart, .btn-add-cart-main').forEach(button => {
+        button.addEventListener('click', (event) => {
+            const card = event.target.closest('.product-card');
+            const cakeId = card.dataset.cakeId;
+            addToCart(cakeId, 1);
+        });
+    });
+</script>
+</body>
+</html>

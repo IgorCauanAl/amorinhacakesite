@@ -1,0 +1,71 @@
+
+    <header class="main-header" th:fragment="menu" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+        <div class="container header-content">
+            <div class="logo-area">
+                <img th:src="@{/img/logo.webp}" alt="Logo Amorinha Cake" id="logo">
+                <a th:href="@{/index}" ><span  class = "logo-text">Amorinha Cake</span></a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Qual bolo você procura?">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+                <div id="searchDropdown" class="search-dropdown"></div>
+            </div>
+
+            <div class="header-icons">
+                <div class="cart-wrapper">
+                    <a href="#" class="icon-link icon-button" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge">0</span>
+                    </a>
+                    <div class="cart-dropdown" id="cartDropdown">
+                        <div class="cart-header">
+                            <strong>Meu Carrinho</strong>
+                        </div>
+                        <div class="cart-items" id="cartItemsContainer">
+                            <p class="empty-msg">Seu carrinho está vazio 😿</p>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="total">
+                                <span>Total:</span>
+                                <span id="cartTotal">R$ 0,00</span>
+                            </div>
+                            <a th:href="@{/checkout}" class="btn-checkout-link" id="checkoutLink">
+                                <button class="btn-checkout">Finalizar Compra</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão de Sair (se autenticado) -->
+                <div sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="logout-form">
+                        <button type="submit" class="icon-link logout-button">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sair</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Botão de Entrar (se não autenticado) -->
+                <div sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}" class="icon-link login-button">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Entrar</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="category-nav" th:fragment="submenu">
+        <ul class="nav-list">
+            <li><a th:href="@{/category(type='aniversario')}">Bolos de Aniversário</a></li>
+            <li><a th:href="@{/category(type='tradicionais')}">Bolos Tradicionais</a></li>
+            <li><a th:href="@{/category(type='mini')}">Mini Bolos</a></li>
+            <li><a th:href="@{/category(type='recheados')}">Bolos Recheados</a></li>
+            <li><a th:href="@{/category(type='festa')}">Bolos Festa</a></li>
+            <li><a th:href="@{/category(type='tortas')}">Tortas</a></li>
+            <li><a th:href="@{/category(type='cupcakes')}">Cupcakes</a></li>
+        </ul>
+    </nav>

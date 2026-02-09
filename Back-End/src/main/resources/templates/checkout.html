@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido | Confeitaria Amorinha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- CSS com Thymeleaf -->
+    <link rel="stylesheet" th:href="@{/css/GeneralCSS.css}">
+    <link rel="stylesheet" th:href="@{/css/checkout/checkout.css}">
+</head>
+<body>
+
+    <!-- Header Simples -->
+    <header class="checkout-header">
+        <div class="container">
+            <a th:href="@{/index}" class="logo-link">
+                <i class="fas fa-arrow-left"></i> Voltar para a loja
+            </a>
+            <h1>Finalizar Pedido</h1>
+        </div>
+    </header>
+
+    <main class="container checkout-container">
+        
+        <!-- Lista de Produtos (Renderizada pelo Servidor) -->
+        <div class="order-summary">
+            <div class="summary-header">
+                <h2><i class="fas fa-shopping-bag"></i> Resumo do Pedido</h2>
+                <span class="item-count-badge" th:if="${cartItems != null}" th:text="${cartItems.size() + ' itens'}">0 itens</span>
+            </div>
+            
+            <div id="checkout-items-list" class="items-list">
+                <!-- Loop sobre os itens do carrinho -->
+                <div th:each="item : ${cartItems}" class="checkout-item">
+                    <div class="item-image-wrapper">
+                        <img th:src="@{'/uploads/' + ${item.cake.photoPath}}" th:alt="${item.cake.name}" class="item-image">
+                        <span class="qty-badge" th:text="${item.quantity}">1</span>
+                    </div>
+
+                    <div class="item-content">
+                        <div class="item-info">
+                            <h3 class="item-name" th:text="${item.cake.name}">Nome do Bolo</h3>
+                            <p class="item-category" th:text="${item.cake.category != null ? item.cake.category.type : 'Bolo Artesanal'}">Categoria</p>
+                        </div>
+
+                        <div class="item-pricing">
+                            <span class="unit-price" th:text="${'Unit: R$ ' + #numbers.formatDecimal(item.cake.price, 1, 'POINT', 2, 'COMMA')}">Unit: R$ 0,00</span>
+                            <span class="total-item-price" th:text="${'R$ ' + #numbers.formatDecimal(item.quantity * item.cake.price, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensagem para carrinho vazio -->
+                <div th:if="${cartItems == null or cartItems.isEmpty()}" class="empty-cart-message">
+                    <i class="fas fa-cookie-bite"></i>
+                    <p>Seu carrinho está vazio. Que tal adicionar algumas doçuras?</p>
+                    <a th:href="@{/index}" class="btn-secondary">Ver Cardápio</a>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <div class="order-row">
+                    <span>Subtotal</span>
+                    <span th:text="${'R$ ' + #numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
+                </div>
+                <div class="order-row total-row">
+                    <span>Total a Pagar</span>
+                    <span id="checkout-total-value" th:text="${'R$ ' + #numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
+                </div>
+
+                <button id="btn-confirm-order" class="btn-confirm" th:disabled="${cartItems == null or cartItems.isEmpty()}">
+                    Confirmar Pedido <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal de Pagamento Simples -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <h2>Formas de Pagamento</h2>
+            <p>O pagamento pode ser realizado presencialmente no momento da retirada ou via PIX.</p>
+
+            <div class="payment-method-pix">
+                <div class="qr-code-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CHAVE_PIX_AQUI" alt="QR Code para Pagamento PIX">
+                    <div class="desktop-notice">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Se estiver no computador, aponte a câmera do seu celular para o QR Code.</span>
+                    </div>
+                </div>
+
+                <div class="pix-key-container">
+                    <p>Ou use a chave PIX (Copia e Cola):</p>
+                    <div class="pix-key-input">
+                        <input type="text" id="pixKeyInput" value="SUA_CHAVE_PIX_AQUI" readonly>
+                        <button id="copyPixKeyBtn" title="Copiar Chave PIX">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-actions">
+                <button id="btn-finish-cash" class="btn-finish-cash">
+                    <i class="fas fa-money-bill-wave"></i> Pagamento Presencial / Finalizar
+                </button>
+            </div>
+
+            <p class="future-payments">Em breve, aceitaremos também cartões de crédito e débito.</p>
+        </div>
+    </div>
+
+    <script th:src="@{/js/checkout/checkout.js}"></script>
+</body>
+</html>

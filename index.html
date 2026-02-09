@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confeitaria Miau | Bolos Artesanais</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../../../../../CSS/Banner.css">
+    <link rel="stylesheet" href="../../../../../../CSS/CakeSection.css">
+    <link rel="stylesheet" href="../../../../../../CSS/ContactSection.css">
+    <link rel="stylesheet" href="../../../../../../CSS/GeneralCSS.css">
+    <link rel="stylesheet" href="../../../../../../CSS/Menu.css">
+    <link rel="stylesheet" href="../../../../../../CSS%20cart/cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+    <body>
+
+    <!-- ==========================================================================
+         HTML: HEADER (Página Principal)
+         ========================================================================== -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-area">
+               
+                  <img href="Img/Menu/LogoMenu.png" alt="">
+                
+                <span class="logo-text">Amorinha Cake</span>
+            </div>
+            
+            <!-- BARRA DE BUSCA COM DROPDOWN DENTRO -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Qual bolo você procura?">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+                
+                <!-- DROPDOWN DE RESULTADOS (Oculto por padrão) -->
+                <div id="searchDropdown" class="search-dropdown">
+                
+                </div>
+            </div>
+            <div class="header-icons">
+
+
+                                <!-- Wrapper do Carrinho (Para posicionar o dropdown) -->
+                <!-- Wrapper do Carrinho -->
+                <div class="cart-wrapper">
+                    <a href="#" class="icon-link" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge">0</span>
+                    </a>
+                    
+                    <!-- Dropdown do Carrinho -->
+                    <div class="cart-dropdown" id="cartDropdown">
+                        <div class="cart-header">
+                            <strong>Meu Carrinho</strong>
+                            <span class="clear-cart" id="clearCart">Limpar</span>
+                        </div>
+                        <div class="cart-items" id="cartItemsContainer">
+                            <p class="empty-msg">Seu carrinho está vazio 😿</p>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="total">
+                                <span>Total:</span>
+                                <span id="cartTotal">R$ 0,00</span>
+                            </div>
+                            <!-- Botão que vai para o Checkout -->
+                            <button class="btn-checkout">Finalizar Compra</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <a href="../../../../../../login.html" class="icon-link"><i class="fas fa-user-circle"></i><span>Entrar</span></a>
+            </div>
+        </div>
+
+        
+
+    </header>
+
+    <!-- Submenu -->
+    <nav class="category-nav" id="categoryNav">
+        <ul class="nav-list">
+            <li><a href="#aniversario">Bolos de Aniversário</a></li>
+            <li><a href="#tradicionais">Bolos Tradicionais</a></li>
+            <li><a href="#mini">Mini Bolos</a></li>
+            <li><a href="../../../../../../category.html">Bolos Recheados</a></li> <!-- LINK PARA A NOVA PÁGINA -->
+            <li><a href="#">Bolos Festa</a></li>
+            <li><a href="#">Tortas</a></li>
+            <li><a href="#">Cupcakes</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==========================================================================
+         HTML: BANNER PRINCIPAL
+         ========================================================================== -->
+    <section class="hero-banner">
+        <div class="carousel-container">
+            
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="slide-content">
+                    <div class="cat-mascot">
+                        <!-- SVG Gatinho com Avental e Orelhas Arredondadas (Animado e Robusto) -->
+                        <svg viewBox="0 0 300 300" class="cat-svg">
+                            <defs>
+                                <style>
+                                    .cat-body-fill { fill: #d69add; }
+                                    .cat-stroke { fill: none; stroke: #4a2c2a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+                                    .cat-dark { fill: #7a4680; }
+                                    .apron-fill { fill: #ffffff; }
+                                    .cheek-fill { fill: #ffb7d5; opacity: 0.6; }
+                                </style>
+                            </defs>
+                            <!-- Cauda e Laço Atrás -->
+                            <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+                            <g transform="translate(235, 140) rotate(10)">
+                                <path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/>
+                                <path d="M0,0 Q-15,-10 -15,10 Q-15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/>
+                                <circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/>
+                            </g>
+                            <ellipse cx="230" cy="150" rx="15" ry="20" class="cat-dark" opacity="0.8"/>
+
+                            <!-- Corpo Principal -->
+                            <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+                            
+                            <!-- Detalhes do Rosto -->
+                            <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                            <path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                            <path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                            <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/>
+                            <circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+                            <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+                            <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                            <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/>
+                            <line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+                            
+                            <!-- Avental -->
+                            <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/>
+                            <path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/>
+                            <path d="M100,190 L100,210" class="cat-stroke" stroke-width="3"/><path d="M200,190 L200,210" class="cat-stroke" stroke-width="3"/>
+                            
+                            <!-- Braço Direito (Estático) -->
+                            <path d="M180,165 Q200,190 210,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+                            
+                            <!-- Braço Esquerdo (Animado - Movimento Curto) -->
+                            <g class="waving-arm">
+                                <path d="M45,130 Q10,90 30,70 Q50,60 65,100" fill="#d69add" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="cake-promo">
+                        <div class="text-promo">
+                            <h2>Red Velvet Especial</h2>
+                            <p>O sabor inesquecível para momentos doces.</p>
+                            <button class="btn-buy">Ver Detalhes</button>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=500&auto=format&fit=crop" alt="Bolo Red Velvet" class="cake-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <div class="cat-mascot">
+                        <!-- SVG (Cópia para Slide 2) -->
+                        <svg viewBox="0 0 300 300" class="cat-svg">
+                            <defs><style>.cat-body-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}.cat-dark{fill:#7a4680;}.apron-fill{fill:#ffffff;}.cheek-fill{fill:#ffb7d5;opacity:0.6;}</style></defs>
+                            <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+                            <g transform="translate(235, 140) rotate(10)"><path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><path d="M0,0 Q-15,-10 -15,10 Q-15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/></g>
+                            <ellipse cx="230" cy="150" rx="15" ry="20" class="cat-dark" opacity="0.8"/>
+                            <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+                            <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                            <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/><circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+                            <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+                            <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                            <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/><line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+                            <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/><path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/><path d="M100,190 L100,210" class="cat-stroke" stroke-width="3"/><path d="M200,190 L200,210" class="cat-stroke" stroke-width="3"/>
+                            <path d="M180,165 Q200,190 210,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+                            <g class="waving-arm"><path d="M45,130 Q10,90 30,70 Q50,60 65,100" fill="#d69add" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/></g>
+                        </svg>
+                    </div>
+                    <div class="cake-promo">
+                        <div class="text-promo">
+                            <h2>Chocolate Supremo</h2>
+                            <p>Dupla camada de recheio trufado.</p>
+                            <button class="btn-buy">Eu Quero!</button>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=500&auto=format&fit=crop" alt="Bolo de Chocolate" class="cake-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <div class="cat-mascot">
+                        <!-- SVG (Cópia para Slide 3) -->
+                        <svg viewBox="0 0 300 300" class="cat-svg">
+                            <defs><style>.cat-body-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}.cat-dark{fill:#7a4680;}.apron-fill{fill:#ffffff;}.cheek-fill{fill:#ffb7d5;opacity:0.6;}</style></defs>
+                            <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+                            <g transform="translate(235, 140) rotate(10)"><path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><path d="M0,0 Q-15,-10 -15,10 Q-15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/></g>
+                            <ellipse cx="230" cy="150" rx="15" ry="20" class="cat-dark" opacity="0.8"/>
+                            <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+                            <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                            <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/><circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+                            <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+                            <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                            <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/><line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+                            <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/><path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/><path d="M100,190 L100,210" class="cat-stroke" stroke-width="3"/><path d="M200,190 L200,210" class="cat-stroke" stroke-width="3"/>
+                            <path d="M180,165 Q200,190 210,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+                            <g class="waving-arm"><path d="M45,130 Q10,90 30,70 Q50,60 65,100" fill="#d69add" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/></g>
+                        </svg>
+                    </div>
+                    <div class="cake-promo">
+                        <div class="text-promo">
+                            <h2>Morangos Frescos</h2>
+                            <p>A leveza do chantilly artesanal com frutas selecionadas.</p>
+                            <button class="btn-buy">Encomendar</button>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=500&auto=format&fit=crop" alt="Bolo de Morango" class="cake-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles do Carrossel -->
+            <button class="prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="next-btn" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         HTML: SEÇÃO DOS BOLOS (Destaques)
+         ========================================================================== -->
+    <section class="category-section" id="aniversario">
+        <div class="container">
+            <h2 class="section-title">Bolos de Aniversário</h2>
+            <div class="product-scroll">
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?q=80&w=300" alt="Bolo 1"></div>
+                    <div class="card-info">
+                        <h3>Bolo Unicórnio</h3>
+                        <p class="price">R$ 120,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?q=80&w=300" alt="Bolo 2"></div>
+                    <div class="card-info">
+                        <h3>Bolo Confete</h3>
+                        <p class="price">R$ 95,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=300" alt="Bolo 3"></div>
+                    <div class="card-info">
+                        <h3>Bolo Drip Cake</h3>
+                        <p class="price">R$ 140,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=80&w=300" alt="Bolo 4"></div>
+                    <div class="card-info">
+                        <h3>Bolo Floresta</h3>
+                        <p class="price">R$ 110,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Tradicionais -->
+    <section class="category-section" id="tradicionais">
+        <div class="container">
+            <h2 class="section-title">Bolos Tradicionais</h2>
+            <div class="product-scroll">
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=300" alt="Bolo Cenoura"></div>
+                    <div class="card-info">
+                        <h3>Cenoura com Chocolate</h3>
+                        <p class="price">R$ 45,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1602662283944-7f2824e8372b?q=80&w=300" alt="Bolo Fubá"></div>
+                    <div class="card-info">
+                        <h3>Fubá Cremoso</h3>
+                        <p class="price">R$ 35,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?q=80&w=300" alt="Bolo Laranja"></div>
+                    <div class="card-info">
+                        <h3>Bolo de Laranja</h3>
+                        <p class="price">R$ 38,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?q=80&w=300" alt="Bolo Aipim"></div>
+                    <div class="card-info">
+                        <h3>Bolo de Aipim</h3>
+                        <p class="price">R$ 42,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Mini Bolos -->
+    <section class="category-section" id="mini">
+        <div class="container">
+            <h2 class="section-title">Mini Bolos & Bento Cakes</h2>
+            <div class="product-scroll">
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1525155986950-705973792cb0?q=80&w=300" alt="Bento Cake"></div>
+                    <div class="card-info">
+                        <h3>Bento Cake "Meme"</h3>
+                        <p class="price">R$ 50,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?q=80&w=300" alt="Mini Vulcão"></div>
+                    <div class="card-info">
+                        <h3>Mini Vulcão</h3>
+                        <p class="price">R$ 25,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1599785209796-786432b228bc?q=80&w=300" alt="Cupcake Gigante"></div>
+                    <div class="card-info">
+                        <h3>Mini Naked Cake</h3>
+                        <p class="price">R$ 60,00</p>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         HTML: SEÇÃO DE CONTATO
+         ========================================================================== -->
+    <section class="contact-banner">
+        <div class="container contact-flex">
+            <div class="contact-cat">
+                <!-- SVG Gatinho Estático (Sem classe waving-arm) -->
+                <svg viewBox="0 0 300 300" class="cat-svg">
+                    <defs>
+                        <style>
+                            .cat-body-fill { fill: #d69add; }
+                            .cat-stroke { fill: none; stroke: #4a2c2a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+                            .cat-dark { fill: #7a4680; }
+                            .apron-fill { fill: #ffffff; }
+                            .cheek-fill { fill: #ffb7d5; opacity: 0.6; }
+                        </style>
+                    </defs>
+                    <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+                    <g transform="translate(235, 140) rotate(10)">
+                        <path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/>
+                        <path d="M0,0 Q-15,-10 -15,10 Q-15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/>
+                        <circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/>
+                    </g>
+                    <ellipse cx="230" cy="150" rx="15" ry="20" class="cat-dark" opacity="0.8"/>
+                    <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+                    <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                    <circle cx="110" cy="130" r="8" fill="#4a2c2a"/> <circle cx="113" cy="127" r="2.5" fill="#fff"/>
+                    <circle cx="190" cy="130" r="8" fill="#4a2c2a"/> <circle cx="193" cy="127" r="2.5" fill="#fff"/>
+                    <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+                    <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                    <ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                    <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/>
+                    <line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/>
+                    <line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/>
+                    <line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+                    <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/>
+                    <path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/>
+                    <path d="M100,190 L100,210" class="cat-stroke" stroke-width="3"/>
+                    <path d="M200,190 L200,210" class="cat-stroke" stroke-width="3"/>
+                    <path d="M180,165 Q200,190 210,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+                    <g> <!-- Sem Animação -->
+                        <path d="M45,130 Q10,90 30,70 Q50,60 65,100" fill="#d69add" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="contact-info">
+                <h2>Dúvidas? Fale com a confeiteira!</h2>
+                <p>Personalize seu pedido ou tire dúvidas sobre sabores e decorações exclusivas.</p>
+                <a href="#" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> (11) 99999-9999
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         HTML: FOOTER
+         ========================================================================== -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Amorinha Cake</h3>
+                <p>Transformando a criatividade em ingredientes simples em memórias doces.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="#">Bolos</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Forma de Pagamento</h3>
+                <ul>
+                    <li>
+                        <a href="#">
+                            Pix <img src ="../../../../../../Img/Footer/pix.svg">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Siga-nos</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Amorinha Cake. Todos os direitos reservados.</p>
+
+            <p class="developer-credit">
+                Desenvolvido por: Igor Cauan 
+                <a href="https://www.instagram.com/igorcauan1/?next=%2F" target="_blank" aria-label="Instagram do Desenvolvedor">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </p>
+
+        </div>
+    </footer>
+
+<script src="../../../../../../JS/PagePrincipal.js"></script>
+<script src="../../../../../../JS/cart/cart.js"></script>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido | Confeitaria Miau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- CSS Geral e da Página de Checkout -->
+    <link rel="stylesheet" href="Back-End/src/main/resources/static/css/GeneralCSS.css">
+    <link rel="stylesheet" href="CSS checkout/checkout.css">
+</head>
+<body>
+
+    <!-- Header Simples -->
+    <header class="checkout-header">
+        <div class="container">
+            <a href="Back-End/src/main/resources/static/html/index.html" class="logo-link">
+                <i class="fas fa-arrow-left"></i> Voltar para a loja
+            </a>
+            <h1>Finalizar Pedido</h1>
+        </div>
+    </header>
+
+    <main class="container checkout-container">
+        
+        <!-- Lista de Produtos (Centro) -->
+        <div class="order-summary">
+            <h2>Resumo do Pedido</h2>
+            
+            <div id="checkout-items-list" class="items-list">
+                <!-- Itens serão injetados via JS -->
+                <p class="loading-text">Carregando seus bolos...</p>
+            </div>
+
+            <div class="order-total">
+                <span>Total a Pagar:</span>
+                <span id="checkout-total-value">R$ 0,00</span>
+            </div>
+
+            <button id="btn-confirm-order" class="btn-confirm">
+                Confirmar Pedido <i class="fas fa-check"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- MODAL DE PAGAMENTO (Flutuante) -->
+    <div id="payment-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            
+            <!-- Etapa 1: QR Code -->
+            <div id="step-qrcode" class="modal-step">
+                <h3>Pagamento via PIX</h3>
+                <p>Escaneie o QR Code abaixo para pagar:</p>
+                <div class="qr-box">
+                    <!-- QR Code Fictício -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PagamentoConfeitariaMiau" alt="QR Code Pix">
+                </div>
+                <p class="instruction">O pagamento será identificado automaticamente...</p>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+
+            <!-- Etapa 2: Loading (Girando Gato) -->
+            <div id="step-processing" class="modal-step hidden">
+                <div class="spinner-cat">
+                    <!-- SVG do Gato Girando (Gato Miau Confeiteiro Simplificado) -->
+                    <svg viewBox="0 0 300 300" class="cat-svg-spinner">
+                        <defs><style>.cat-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;}.cat-eyes{fill:#4a2c2a;}</style></defs>
+                        <!-- Cabeça -->
+                        <circle cx="150" cy="150" r="100" class="cat-fill" stroke="#4a2c2a" stroke-width="8"/>
+                        <!-- Orelhas -->
+                        <path d="M100,100 L150,50 L200,100 Z" class="cat-fill" stroke="#4a2c2a" stroke-width="8"/>
+                        <path d="M115,115 L150,75 L185,115 Z" fill="#ffb7d5" opacity="0.6"/>
+                        <!-- Olhos -->
+                        <circle cx="125" cy="140" r="10" class="cat-eyes"/>
+                        <circle cx="175" cy="140" r="10" class="cat-eyes"/>
+                        <!-- Boca -->
+                        <path d="M135,170 Q150,185 165,170" fill="none" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Aguardando Pagamento...</h3>
+                <p>O sistema está identificando seu PIX.</p>
+            </div>
+
+            <!-- Etapa 3: Sucesso -->
+            <div id="step-success" class="modal-step hidden">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Pedido Confirmado!</h3>
+                <p>Sua doçura já está sendo preparada. <br> Número do pedido: <strong>#9281</strong></p>
+                <button class="btn-home" onclick="goHome()">Voltar ao Início</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="JS/checkout/checkout.js"></script>
+</body>
+</html>

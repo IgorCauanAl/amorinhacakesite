@@ -1,0 +1,78 @@
+.main-footer {
+    background-color: #FDF2F8;
+    padding: 40px 0 20px;
+    color: var(--chocolate);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-col h3 {
+    font-family: var(--font-accent);
+    color: var(--primary-pink);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.footer-col p,
+.footer-col ul,
+.footer-col li {
+    font-size: 1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul a {
+    color: var(--chocolate);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul a:hover {
+    color: var(--primary-pink);
+}
+
+.payment-methods img {
+    height: 24px;
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: var(--chocolate);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--primary-pink);
+}
+
+.footer-bottom {
+    border-top: 1px solid #EAD8E5;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.developer-credit {
+    margin-top: 10px;
+}
+
+.developer-credit a {
+    color: var(--primary-pink);
+    font-weight: bold;
+    text-decoration: none;
+}

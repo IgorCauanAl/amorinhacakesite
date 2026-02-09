@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.name} + ' | Confeitaria Miau'">Bolo Brigadeiro | Confeitaria Amorinha</title>
+    <link rel="icon" th:href="@{/img/favicon.svg}" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" th:href="@{/css/page_principal/Menu.css}">
+    <link rel="stylesheet" th:href="@{/css/GeneralCSS.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/ContactSection.css}">
+    <link rel="stylesheet" th:href="@{/css/sale/sale.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/cart.css}">
+</head>
+<body th:with="currentUser=${#authentication.principal}" th:attr="data-user-id=${currentUser != 'anonymousUser' ? currentUser.id : ''}">
+
+    <div class="sale-page-background"></div>
+
+    <div th:replace="~{fragments/menu :: menu}"></div>
+    <div th:replace="~{fragments/menu :: submenu}"></div>
+
+
+    <main class="product-page container" th:object="${product}" th:attr="data-cake-id=*{id}">
+        
+        <div class="product-grid">
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img id="current-img" th:src="@{'/uploads/' + *{photoPath}}" th:alt="*{name}">
+                </div>
+
+            </div>
+
+            <div class="product-details">
+                <h1 class="product-title" th:text="*{name}"></h1>
+                
+                <p class="product-desc" th:text="*{description}">
+
+                </p>
+
+                <div class="pickup-alert">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p>
+                        <strong>IMPORTANTE:</strong> Em razão da loja está no inicio, não temos motoboy. Disponível somente na opção <strong>"BUSCAR NA LOJA"</strong> <br><strong>PAGAMENTOS NO MOMENTO:</strong>
+                        PIX ou PRESENCIAL
+                    </p>
+                </div>
+
+                <div class="size-selection">
+                    <h3>Tamanho</h3>
+                    <label class="size-option">
+                        <input type="radio" name="size" value="pequeno" checked onchange="updatePrice()">
+                        <span class="radio-custom"></span>
+                        <span class="label-text">Pequeno - 8 fatias</span>
+                    </label>
+                    <label class="size-option">
+                        <input type="radio" name="size" value="grande" onchange="updatePrice()">
+                        <span class="radio-custom"></span>
+                        <span class="label-text">Grande - 15 fatias <span class="badge-price">+ R$ 25,00</span></span>
+                    </label>
+                </div>
+
+                <div class="price-box">
+                    <span class="currency">R$</span>
+                    <span id="final-price" class="value" th:text="${#numbers.formatDecimal(product.price, 1, 'POINT', 2, 'COMMA')}">60,00</span>
+                    <span class="unit">/ un</span>
+                </div>
+
+                <div class="purchase-actions">
+                    <div class="quantity-selector">
+                        <button onclick="changeQty(-1)">-</button>
+                        <input type="number" id="qty" value="1" readonly>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                    
+                    <button id="btn-add-to-cart" class="btn-add-cart">
+                        <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                    </button>
+                </div>
+
+                <a href="https://wa.me/5511999999999" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Falar com a Confeiteira
+                </a>
+
+            </div>
+        </div>
+
+        <div class="specs-section">
+            <button class="accordion">Descrição do Produto <i class="fas fa-chevron-down"></i></button>
+            <div class="panel">
+                <ul class="specs-list">
+                    <li th:text="${product.ingredients}"><strong>Ingredientes:</strong> </li>
+                    <li th:text="${product.validity}"><strong>Validade:</strong> .</li>
+                    <li th:text="${product.allergens}"><strong>Alergênicos:</strong> </li>
+                    <li th:text="'Peso Aproximado: ' + *{weight} + 'kg'"><strong>Peso Aproximado:</strong> </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feedback-section">
+            <h2>Avaliações dos Clientes</h2>
+
+            <!-- Formulário de Avaliação (visível para usuários logados) -->
+            <div sec:authorize="isAuthenticated()" class="rating-box">
+                <div class="stars" id="star-rating">
+                    <i class="far fa-star" data-value="1"></i>
+                    <i class="far fa-star" data-value="2"></i>
+                    <i class="far fa-star" data-value="3"></i>
+                    <i class="far fa-star" data-value="4"></i>
+                    <i class="far fa-star" data-value="5"></i>
+                </div>
+                <p id="rating-text">Toque nas estrelas para avaliar</p>
+                <textarea id="review-comment" placeholder="Conte-nos o que achou deste bolo..."></textarea>
+                <button id="btn-submit-review" class="btn-submit-review">Enviar Avaliação</button>
+            </div>
+
+            <!-- Mensagem para usuários não logados -->
+            <div sec:authorize="!isAuthenticated()" class="login-prompt">
+                <p>Você precisa estar logado para deixar uma avaliação.</p>
+                <a th:href="@{/login}" class="btn-login">Fazer Login</a>
+            </div>
+
+            <!-- Lista de Avaliações -->
+            <div id="reviews-container" class="reviews-list">
+                <!-- As avaliações serão inseridas aqui pelo JavaScript -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div id="delete-confirm-modal" class="custom-modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-trash-alt"></i>
+            </div>
+            <h3>Excluir Avaliação?</h3>
+            <p>Tem certeza que deseja apagar seu comentário? Essa ação não pode ser desfeita.</p>
+            <div class="modal-actions">
+                <button id="btn-cancel-delete" class="btn-modal-cancel">Cancelar</button>
+                <button id="btn-confirm-delete" class="btn-modal-confirm">Sim, Excluir</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/sale/Sale.js}"></script>
+    <script th:src="@{/js/cart/cart.js}"></script>
+    <script th:src="@{/js/review.js}"></script>
+    <script>
+        document.getElementById('btn-add-to-cart').addEventListener('click', () => {
+            const cakeId = document.querySelector('.product-page').dataset.cakeId;
+            const quantity = document.getElementById('qty').value;
+            addToCart(cakeId, quantity);
+        });
+    </script>
+
+</body>
+</html>

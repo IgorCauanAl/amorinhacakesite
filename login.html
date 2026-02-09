@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Confeitaria Miau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/Menu.css"> 
+    <link rel="stylesheet" href="Back-End/src/main/resources/static/css/GeneralCSS.css">
+    <link rel="stylesheet" href="CSS login/login.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Simplificado -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="Back-End/src/main/resources/static/html/index.html" class="logo-area" style="text-decoration: none;">
+                <span class="logo-text">Amorinha Cake</span>
+            </a>
+            <div class="header-icons">
+                <a href="Back-End/src/main/resources/static/html/index.html" class="icon-link"><i class="fas fa-home"></i><span>Início</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Principal -->
+    <main class="login-section">
+        <div class="container login-grid">
+            
+            <!-- Gato da Esquerda -->
+            <div class="cat-side cat-left">
+                <svg viewBox="0 0 300 300" class="cat-svg">
+                    <defs><style>.cat-body-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}.cat-dark{fill:#7a4680;}.apron-fill{fill:#ffffff;}.cheek-fill{fill:#ffb7d5;opacity:0.6;}</style></defs>
+                    <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+                    <g transform="translate(235, 140) rotate(10)"><path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/></g>
+                    <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+                    <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                    <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/><circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+                    <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+                    <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                    <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/><line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+                    <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/><path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/>
+                    <g class="pointing-arm"><path d="M180,165 Q230,160 260,180" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/></g>
+                </svg>
+            </div>
+
+            <!-- Caixa Central -->
+            <div class="login-wrapper">
+                
+                <!-- 1. LOGIN -->
+                <div id="login-content" class="auth-content">
+                    <h2>Bem-vindo de volta!</h2>
+                    <p class="subtitle">Acesse sua conta para fazer pedidos deliciosos.</p>
+                    
+                    <form class="login-form">
+                        <div class="form-group">
+                            <label for="login-email">E-mail</label>
+                            <input type="email" id="login-email" placeholder="Digite seu e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Senha</label>
+                            <input type="password" id="login-password" placeholder="Digite sua senha" required>
+                        </div>
+                        <button type="submit" class="btn-login">Acessar</button>
+                        
+                        <div class="form-footer">
+                            <a href="#" id="show-register">Não possui uma conta?</a>
+                            <a href="#" id="show-reset">Redefinir Senha</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 2. REGISTRO -->
+                <div id="register-content" class="auth-content hidden">
+                    <h2>Faça o seu registro</h2>
+                    <p class="subtitle">Crie sua conta para acompanhar seus pedidos.</p>
+                    <form class="login-form">
+                        <div class="form-group">
+                            <label for="reg-name">Seu Nome</label>
+                            <input type="text" id="reg-name" placeholder="Ex. João da Silva" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Seu E-mail</label>
+                            <input type="email" id="reg-email" placeholder="Digite seu e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Senha</label>
+                            <input type="password" id="reg-password" placeholder="Crie uma senha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Confirmar Senha</label>
+                            <input type="password" id="reg-confirm-password" placeholder="Repita a senha" required>
+                        </div>
+                        <button type="submit" class="btn-login">Inscreva-se</button>
+                        
+                        <div class="form-footer center-footer">
+                            <a href="#" id="show-login">Já possui uma conta?</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 3. REDEFINIR SENHA (Multistep) -->
+                <div id="reset-content" class="auth-content hidden">
+                    
+                    <!-- Etapa 1: E-mail -->
+                    <div id="reset-step-1">
+                        <h2>Redefinir Senha</h2>
+                        <p class="subtitle">Informe seu e-mail para receber o código.</p>
+                        <form class="login-form">
+                            <div class="form-group">
+                                <label for="reset-email">E-mail</label>
+                                <input type="email" id="reset-email" placeholder="Digite seu e-mail" required>
+                            </div>
+                            <button type="button" id="btn-send-code" class="btn-login">Enviar Código</button>
+                            <div class="form-footer center-footer">
+                                <a href="#" class="back-to-login">Voltar para o Login</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Etapa 2: Código -->
+                    <div id="reset-step-2" class="hidden">
+                        <h2>Verificação</h2>
+                        <p class="subtitle">Digite o código de 6 dígitos enviado.</p>
+                        <form class="login-form">
+                            <div class="form-group">
+                                <label for="reset-code">Código</label>
+                                <input type="text" id="reset-code" placeholder="Ex: 123456" maxlength="6" required>
+                            </div>
+                            <button type="button" id="btn-verify-code" class="btn-login">Verificar</button>
+                            <div class="form-footer center-footer">
+                                <a href="#" class="back-to-login">Cancelar</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Etapa 3: Nova Senha -->
+                    <div id="reset-step-3" class="hidden">
+                        <h2>Nova Senha</h2>
+                        <p class="subtitle">Crie uma nova senha segura.</p>
+                        <form class="login-form">
+                            <div class="form-group">
+                                <label for="reset-new-pass">Nova Senha</label>
+                                <input type="password" id="reset-new-pass" placeholder="Mínimo 6 caracteres" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reset-confirm-pass">Confirmar</label>
+                                <input type="password" id="reset-confirm-pass" placeholder="Repita a senha" required>
+                            </div>
+                            <button type="button" id="btn-change-pass" class="btn-login">Alterar Senha</button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Gato da Direita -->
+            <div class="cat-side cat-right">
+                <svg viewBox="0 0 300 300" class="cat-svg">
+                    <defs><style>.cat-body-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}.cat-dark{fill:#7a4680;}.apron-fill{fill:#ffffff;}.cheek-fill{fill:#ffb7d5;opacity:0.6;}</style></defs>
+                    <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+                    <g transform="translate(235, 140) rotate(10)"><path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/></g>
+                    <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+                    <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+                    <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/><circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+                    <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+                    <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+                    <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/><line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+                    <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/><path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/>
+                    <g class="pointing-arm"><path d="M180,165 Q230,160 260,180" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/></g>
+                </svg>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 Amorinha Cake. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE TRANSIÇÃO -->
+    <script src="JS/login/login.js"></script>
+
+</body>
+</html>

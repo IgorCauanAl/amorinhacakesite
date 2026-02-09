@@ -1,0 +1,201 @@
+/* Container do ícone para referência de posição */
+.cart-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* O Dropdown do Carrinho */
+.cart-dropdown {
+    display: none; /* Oculto por padrão */
+    position: absolute;
+    top: 100%;
+    right: 0; /* Alinha à direita do ícone */
+    width: 320px;
+    background-color: var(--white);
+    border: 2px solid var(--primary-pink);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(74, 44, 42, 0.2);
+    z-index: 1000;
+    padding: 15px;
+    cursor: default; /* Evita cursor de link */
+    margin-top: 10px;
+}
+
+/* Triângulo no topo do dropdown (detalhe visual) */
+.cart-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 15px;
+    width: 15px;
+    height: 15px;
+    background-color: var(--white);
+    border-left: 2px solid var(--primary-pink);
+    border-top: 2px solid var(--primary-pink);
+    transform: rotate(45deg);
+}
+
+/* Mostrar ao passar o mouse na área wrapper */
+.cart-wrapper:hover .cart-dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cabeçalho do Carrinho */
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--soft-pink);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    font-family: "Fredoka", sans-serif;
+    color: var(--chocolate);
+    font-size: 1.2rem;
+}
+
+.clear-cart {
+    font-size: 0.8rem;
+    color: #e74c3c;
+    cursor: pointer;
+    font-family: "Fredoka", sans-serif;
+}
+.clear-cart:hover { text-decoration: underline; }
+
+/* Lista de Itens */
+.cart-items {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+/* Scrollbar personalizada */
+.cart-items::-webkit-scrollbar { width: 5px; }
+.cart-items::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 3px; }
+
+.empty-msg {
+    text-align: center;
+    color: #888;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+/* Item Individual do Carrinho */
+.cart-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #eee;
+    align-items: center;
+}
+
+.cart-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--primary-pink);
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-details h4 {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--chocolate);
+}
+
+.item-details p {
+    font-size: 0.85rem;
+    color: var(--primary-pink);
+    font-weight: bold;
+    margin: 0;
+}
+
+.remove-item {
+    color: #999;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.remove-item:hover { color: #e74c3c; }
+
+/* Rodapé do Carrinho */
+.cart-footer {
+    border-top: 1px solid var(--soft-pink);
+    padding-top: 10px;
+}
+
+.cart-footer .total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--chocolate);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.btn-checkout {
+    width: 100%;
+    background-color: var(--chocolate);
+    color: var(--white);
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover {
+    background-color: var(--primary-pink);
+}
+
+/* Mensagem Flutuante (Toast) */
+.toast-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 2000; /* Acima de tudo */
+    font-family: "Fredoka", sans-serif;
+    font-size: 1rem;
+    animation: slideDown 0.5s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tipos de Mensagem */
+.toast-message.error {
+    background-color: #e74c3c; /* Vermelho */
+}
+
+.toast-message.success {
+    background-color: #2ecc71; /* Verde */
+}
+
+/* Animação de Entrada */
+@keyframes slideDown {
+    from { top: -50px; opacity: 0; }
+    to { top: 20px; opacity: 1; }
+}
+
+/* Animação de Saída (classe adicionada via JS) */
+.toast-message.hide {
+    top: -50px;
+    opacity: 0;
+    transition: all 0.5s ease;
+}

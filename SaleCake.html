@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolo Brigadeiro | Confeitaria Miau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- CSS Geral e Menu -->
+    <link rel="stylesheet" href="CSS/Menu.css">
+    <link rel="stylesheet" href="Back-End/src/main/resources/static/css/GeneralCSS.css">
+    <link rel="stylesheet" href="CSS/ContactSection.css">
+    <!-- CSS Específico do Produto -->
+    <link rel="stylesheet" href="CSS sale/sale.css">
+</head>
+<body>
+
+    <!-- Header (Reutilizado) -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="Back-End/src/main/resources/static/html/index.html" class="logo-area" style="text-decoration: none;">
+                <span class="logo-text">Amorinha Cake</span>
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Pesquisar...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-icons">
+                <a href="#" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="badge">0</span></a>
+                <a href="login.html" class="icon-link"><i class="fas fa-user-circle"></i><span>Entrar</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Submenu -->
+    <nav class="category-nav">
+        <ul class="nav-list">
+            <li><a href="Back-End/src/main/resources/static/html/index.html#aniversario">Bolos de Aniversário</a></li>
+            <li><a href="Back-End/src/main/resources/static/html/index.html#tradicionais">Bolos Tradicionais</a></li>
+            <li><a href="category.html">Bolos Recheados</a></li>
+            <li><a href="#">Docinhos Gourmet</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo do Produto -->
+    <main class="product-page container">
+        
+        <div class="product-grid">
+            <!-- Coluna da Esquerda: Imagens -->
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img id="current-img" src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=600&auto=format&fit=crop" alt="Bolo Brigadeiro">
+                </div>
+                <div class="thumbnails">
+                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=150" class="thumb active" onclick="changeImage(this)">
+                    <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a42?q=80&w=150" class="thumb" onclick="changeImage(this)">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476d?q=80&w=150" class="thumb" onclick="changeImage(this)">
+                </div>
+            </div>
+
+            <!-- Coluna da Direita: Detalhes -->
+            <div class="product-details">
+                <h1 class="product-title">BOLO BRIGADEIRO</h1>
+                
+                <p class="product-desc">
+                    Massa de chocolate molhada com calda de chocolate e recheada com brigadeiro. 
+                    Decorado com cobertura de ganache e granulado. Na versão tamanho pequeno, o recheio está no furo do bolo.
+                </p>
+
+                <!-- Aviso de Retirada -->
+                <div class="pickup-alert">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p>
+                        <strong>IMPORTANTE:</strong> Em razão da loja está no inicio, não temos motoboy. Disponível somente na opção <strong>"BUSCAR NA LOJA"</strong>.
+                    </p>
+                </div>
+
+                <!-- Seleção de Tamanho -->
+                <div class="size-selection">
+                    <h3>Tamanho</h3>
+                    
+                    <label class="size-option">
+                        <input type="radio" name="size" value="pequeno" checked onchange="updatePrice()">
+                        <span class="radio-custom"></span>
+                        <span class="label-text">Pequeno - 8 fatias</span>
+                    </label>
+                    
+                    <label class="size-option">
+                        <input type="radio" name="size" value="grande" onchange="updatePrice()">
+                        <span class="radio-custom"></span>
+                        <span class="label-text">Grande - 15 fatias <span class="badge-price">+ R$ 25,00</span></span>
+                    </label>
+                </div>
+
+                <!-- Preço -->
+                <div class="price-box">
+                    <span class="currency">R$</span>
+                    <span id="final-price" class="value">60,00</span>
+                    <span class="unit">/ un</span>
+                </div>
+
+                <!-- Ações -->
+                <div class="purchase-actions">
+                    <div class="quantity-selector">
+                        <button onclick="changeQty(-1)">-</button>
+                        <input type="number" id="qty" value="1" readonly>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                    
+                    <button class="btn-add-cart">
+                        <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                    </button>
+                </div>
+
+                <!-- Botão WhatsApp -->
+                <a href="https://wa.me/5511999999999" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Falar com a Confeiteira
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Especificações Dropdown -->
+        <div class="specs-section">
+            <button class="accordion">Descrição do Produto <i class="fas fa-chevron-down"></i></button>
+            <div class="panel">
+                <ul class="specs-list">
+                    <li><strong>Ingredientes:</strong> Farinha de trigo, ovos, leite, chocolate 50%, leite condensado, creme de leite.</li>
+                    <li><strong>Validade:</strong> 3 dias em refrigeração.</li>
+                    <li><strong>Alergênicos:</strong> Contém glúten e lactose.</li>
+                    <li><strong>Peso Aproximado:</strong> Pequeno (1.2kg) / Grande (2.5kg).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Seção de Feedback -->
+        <div class="feedback-section">
+            <h2>Avaliações dos Clientes</h2>
+            <div class="rating-box">
+                <div class="stars" id="star-rating">
+                    <i class="far fa-star" data-value="1"></i>
+                    <i class="far fa-star" data-value="2"></i>
+                    <i class="far fa-star" data-value="3"></i>
+                    <i class="far fa-star" data-value="4"></i>
+                    <i class="far fa-star" data-value="5"></i>
+                </div>
+                <p id="rating-text">Toque nas estrelas para avaliar</p>
+                <textarea placeholder="Conte-nos o que achou deste bolo maravilho..."></textarea>
+                <button class="btn-submit-review">Enviar Avaliação</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+     <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Amorinha Cake</h3>
+                <p>Transformando a criatividade em ingredientes simples em memórias doces.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="#">Bolos</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Forma de Pagamento</h3>
+                <ul>
+                    <li>
+                        <a href="#">
+                            Pix <img src ="Img/Footer/pix.svg">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Siga-nos</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Amorinha Cake. Todos os direitos reservados.</p>
+
+            <p class="developer-credit">
+                Desenvolvido por: Igor Cauan 
+                <a href="https://www.instagram.com/igorcauan1/?next=%2F" target="_blank" aria-label="Instagram do Desenvolvedor">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="JS/sale/Sale.js"></script>
+
+
+</body>
+</html>

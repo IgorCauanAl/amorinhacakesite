@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área da Confeiteira | Adicionar Bolo</title>
+    <link rel="icon" th:href="@{/img/favicon.svg}" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Caminhos corrigidos com Thymeleaf -->
+    <link rel="stylesheet" th:href="@{/css/GeneralCSS.css}">
+    <link rel="stylesheet" th:href="@{/css/adm/adm.css}">
+</head>
+<body>
+
+    <!-- Header com links dinâmicos e botão de logout -->
+    <header class="admin-header">
+        <div class="container header-content">
+            <a th:href="@{/index}" class="logo-link">
+                <i class="fas fa-arrow-left"></i> Voltar para a Loja
+            </a>
+            <div class="admin-title">
+                <i class="fas fa-user-cog"></i> Área de Kivia
+            </div>
+            <!-- Formulário de Logout Seguro -->
+            <form th:action="@{/api/auth/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container admin-container">
+        
+        <div class="admin-card">
+
+            <!-- Mensagem de Sucesso -->
+            <div th:if="${successMessage}" class="notification success-notification">
+                <p th:text="${successMessage}"></p>
+            </div>
+
+            <!-- Mensagem de Erro -->
+            <div th:if="${errorMessage}" class="notification error-notification">
+                <p th:text="${errorMessage}"></p>
+            </div>
+
+            <div class="card-header">
+                <h2>Adicionar Novo Bolo</h2>
+                <p>Preencha os detalhes abaixo para colocar um bolo na vitrine.</p>
+            </div>
+
+            <!-- Formulário conectado ao Backend-->
+            <form id="add-product-form"
+                  th:action="@{/admin/add-product}"
+                  th:object="${cakeDTO}"
+                  method="post"
+                  enctype="multipart/form-data">
+                
+                <!-- Seção 1: Informações Básicas -->
+                <div class="form-section">
+                    <h3><i class="fas fa-info-circle"></i> Informações Básicas</h3>
+                    
+                    <div class="form-group">
+                        <label for="cake-name">Nome do Bolo</label>
+                        <input type="text" id="cake-name" th:field="*{name}" placeholder="Ex: Bolo de Cenoura Trufado" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cake-category">Categoria</label>
+                            <select id="cake-category" th:field="*{category}" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="aniversario">Bolos de Aniversário</option>
+                                <option value="tradicionais">Bolos Tradicionais</option>
+                                <option value="recheados">Bolos Recheados</option>
+                                <option value="mini">Mini Bolos / Bentô</option>
+                                <option value="doces">Docinhos Gourmet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cake-price">Preço (R$)</label>
+                            <input type="number" id="cake-price" th:field="*{price}" placeholder="0,00" step="0.01" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cake-desc">Descrição Geral</label>
+                        <textarea id="cake-desc" rows="4" th:field="*{description}" placeholder="Descreva o sabor, a textura e o que torna esse bolo especial..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Especificações Técnicas -->
+                <div class="form-section">
+                    <h3><i class="fas fa-list-ul"></i> Detalhes do Produto</h3>
+                    <div class="info-box">
+                        Estes dados aparecerão na aba "Descrição do Produto" para o cliente.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spec-ingredients">Ingredientes</label>
+                        <input type="text" id="spec-ingredients" th:field="*{ingredients}" placeholder="Ex: Farinha, ovos, leite, chocolate 50%..." required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="spec-validity">Validade</label>
+                            <input type="text" id="spec-validity" th:field="*{validity}" placeholder="Ex: 3 dias em refrigeração" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="spec-allergens">Alergênicos</label>
+                            <input type="text" id="spec-allergens" th:field="*{allergens}" placeholder="Ex: Contém glúten e lactose" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spec-weight">Peso Aproximado</label>
+                        <input type="text" id="spec-weight" th:field="*{weight}" placeholder="Ex: Pequeno (1.2kg) / Grande (2.5kg)" required>
+                    </div>
+                </div>
+
+                <!-- Seção 3: Imagem -->
+                <div class="form-section">
+                    <h3><i class="fas fa-camera"></i> Foto do Bolo</h3>
+                    
+                    <div class="image-upload-wrapper">
+                        <input type="file" id="cake-image" name="photo" accept="image/*" onchange="previewImage(event)" required>
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Clique ou arraste a foto aqui</p>
+                        </div>
+                        <img id="image-preview" class="image-preview hidden">
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="form-actions">
+                    <a th:href="@{/index}" class="btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> Adicionar Produto
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Seção de Gerenciamento da Página Principal -->
+        <div class="admin-card">
+            <div class="card-header">
+                <h2>Gerenciar Bolos em Destaque</h2>
+                <p>Escolha até 8 bolos para cada seção da página principal.</p>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-search"></i> Buscar Bolos</h3>
+                <div class="form-group">
+                    <label for="search-cake-input">Buscar pelo nome do bolo</label>
+                    <input type="text" id="search-cake-input" placeholder="Digite o nome do bolo...">
+                </div>
+                <div id="search-results" class="search-results-container">
+                    <!-- Resultados da busca aparecerão aqui -->
+                </div>
+            </div>
+
+            <div class="tab-container">
+                <div class="tab-header">
+                    <button class="tab-link active" data-tab="main-tab">Destaques</button>
+                    <button class="tab-link" data-tab="anniversary-tab">Aniversário</button>
+                    <button class="tab-link" data-tab="mini-tab">Mini Bolos</button>
+                </div>
+
+                <div id="main-tab" class="tab-content active">
+                    <h3><i class="fas fa-star"></i> Bolos em Destaque (<span id="main-page-cake-count">0</span>/8)</h3>
+                    <div id="main-page-cakes" class="main-page-cakes-container"></div>
+                    <div id="main-page-limit-warning" class="notification error-notification" style="display: none;">
+                        <p>Limite de 8 bolos na seção de destaque atingido.</p>
+                    </div>
+                </div>
+
+                <div id="anniversary-tab" class="tab-content">
+                    <h3><i class="fas fa-birthday-cake"></i> Bolos de Aniversário (<span id="anniversary-cake-count">0</span>/8)</h3>
+                    <div id="anniversary-cakes" class="main-page-cakes-container"></div>
+                    <div id="anniversary-limit-warning" class="notification error-notification" style="display: none;">
+                        <p>Limite de 8 bolos na seção de aniversário atingido.</p>
+                    </div>
+                </div>
+
+                <div id="mini-tab" class="tab-content">
+                    <h3><i class="fas fa-cookie-bite"></i> Mini Bolos (<span id="mini-cake-count">0</span>/8)</h3>
+                    <div id="mini-cakes" class="main-page-cakes-container"></div>
+                    <div id="mini-cake-limit-warning" class="notification error-notification" style="display: none;">
+                        <p>Limite de 8 bolos na seção de mini bolos atingido.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script th:src="@{/js/adm/adm.js}"></script>
+    <script th:src="@{/js/adm/mainPageManager.js}"></script>
+</body>
+</html>

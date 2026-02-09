@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado! | Confeitaria Amorinha Cake</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- CSS Geral e da Página de Agradecimento -->
+    <link rel="stylesheet" href="Back-End/src/main/resources/static/css/GeneralCSS.css">
+    <link rel="stylesheet" href="CSS end/end.css">
+</head>
+<body>
+
+    <main class="thank-you-container">
+        <div class="container content-wrapper">
+            
+            <!-- Coluna da Esquerda: Texto e Pedido -->
+            <div class="message-col">
+                <div class="success-header">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h1>Obrigado pelo seu pedido!</h1>
+                    <p class="subtitle">Sua doçura já está sendo preparada com muito carinho.</p>
+                </div>
+
+                <div class="whatsapp-alert">
+                    <i class="fab fa-whatsapp"></i>
+                    <p>
+                        <strong>Fique atento(a)!</strong> <br>
+                        Assim que seu produto estiver pronto para retirada, enviaremos uma mensagem para o seu <strong>WhatsApp</strong> avisando!
+                    </p>
+                </div>
+
+                <div class="order-summary-box">
+                    <h3>Resumo do seu Pedido:</h3>
+                    <div id="final-order-list" class="final-list">
+                        <!-- Itens inseridos via JS -->
+                    </div>
+                    <div class="final-total">
+                        Total: <span id="final-total-value">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <h2 class="come-back">Volte Sempre! ❤️</h2>
+                
+                <a href="Back-End/src/main/resources/static/html/index.html" class="btn-home">
+                    <i class="fas fa-home"></i> Voltar para a Loja
+                </a>
+            </div>
+
+            <!-- Coluna da Direita: Gato Feliz SVG -->
+            <div class="mascot-col">
+                <svg viewBox="0 0 300 300" class="cat-happy-svg">
+                    <defs>
+                        <style>
+                            .cat-fill { fill: #d69add; }
+                            .cat-stroke { fill: none; stroke: #4a2c2a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+                            .cat-details { fill: #4a2c2a; }
+                            .cat-white { fill: #ffffff; }
+                            .cat-cheek { fill: #ffb7d5; opacity: 0.6; }
+                        </style>
+                    </defs>
+                    
+                    <!-- Corpo -->
+                    <path d="M80,280 Q70,180 150,150 Q230,180 220,280" class="cat-fill" stroke="#4a2c2a" stroke-width="6"/>
+                    
+                    <!-- Cauda (abanando) -->
+                    <path d="M220,250 Q260,200 250,150 Q240,100 270,120" class="cat-stroke" stroke-width="8" stroke="#d69add" fill="none">
+                        <animate attributeName="d" 
+                            values="M220,250 Q260,200 250,150 Q240,100 270,120; M220,250 Q270,220 260,170 Q250,120 280,140; M220,250 Q260,200 250,150 Q240,100 270,120" 
+                            dur="2s" repeatCount="indefinite"/>
+                    </path>
+
+                    <!-- Cabeça -->
+                    <circle cx="150" cy="140" r="90" class="cat-fill" stroke="#4a2c2a" stroke-width="6"/>
+                    
+                    <!-- Orelhas -->
+                    <path d="M85,90 L60,40 L110,70 Z" class="cat-fill" stroke="#4a2c2a" stroke-width="6"/>
+                    <path d="M215,90 L240,40 L190,70 Z" class="cat-fill" stroke="#4a2c2a" stroke-width="6"/>
+                    <path d="M75,55 L90,70 L75,80 Z" class="cat-white"/>
+                    <path d="M225,55 L210,70 L225,80 Z" class="cat-white"/>
+
+                    <!-- Rosto Feliz -->
+                    <!-- Olhos (Fechados sorrindo) -->
+                    <path d="M110,130 Q125,120 140,130" class="cat-stroke" stroke-width="5"/>
+                    <path d="M160,130 Q175,120 190,130" class="cat-stroke" stroke-width="5"/>
+                    
+                    <!-- Bochechas -->
+                    <ellipse cx="105" cy="145" rx="12" ry="8" class="cat-cheek"/>
+                    <ellipse cx="195" cy="145" rx="12" ry="8" class="cat-cheek"/>
+
+                    <!-- Nariz e Boca -->
+                    <polygon points="145,150 155,150 150,158" class="cat-details"/>
+                    <path d="M150,158 Q140,175 125,165" class="cat-stroke" stroke-width="4"/>
+                    <path d="M150,158 Q160,175 175,165" class="cat-stroke" stroke-width="4"/>
+
+                    <!-- Patinhas (Segurando um coração/sinal de ok) -->
+                    <circle cx="120" cy="220" r="15" class="cat-white" stroke="#4a2c2a" stroke-width="4"/>
+                    <circle cx="180" cy="220" r="15" class="cat-white" stroke="#4a2c2a" stroke-width="4"/>
+                    
+                    <!-- Coração Flutuante -->
+                    <path d="M150,190 Q165,175 175,190 Q175,205 150,220 Q125,205 125,190 Q135,175 150,190" fill="#ff4081">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="1.5s" repeatCount="indefinite"/>
+                    </path>
+                </svg>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="JS/end/end.js"></script>
+</body>

@@ -1,0 +1,202 @@
+/* Replicando Variáveis para garantir funcionamento independente */
+:root {
+    --primary-pink: #d69add;
+    --soft-pink: #fdf2f8;
+    --chocolate: #4a2c2a;
+    --white: #ffffff;
+    --font-main: 'Fredoka', sans-serif;
+    --font-accent: 'Pacifico', cursive;
+}
+
+body {
+    background-color: var(--soft-pink);
+    font-family: "Fredoka", sans-serif;
+    color: var(--chocolate);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    background-color: #e8b4f5;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.login-section {
+    flex: 1; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden; 
+}
+
+.login-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    position: relative;
+}
+
+/* Área Central */
+.login-wrapper {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(74, 44, 42, 0.1);
+    width: 100%;
+    max-width: 450px;
+    z-index: 10; 
+    text-align: center;
+    border: 2px solid #f0f0f0;
+    min-height: 400px; /* Evita pulo de altura na transição */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Animações e Visibilidade */
+.auth-content {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.fade-in {
+    animation: fadeInAnimation 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeInAnimation {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-wrapper h2 {
+    font-family: "Fredoka", sans-serif;
+    color: var(--primary-pink);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--chocolate);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1rem;
+    transition: 0.3s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-pink);
+    background-color: #fffafc;
+}
+
+/* Botão */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--chocolate);
+    color: var(--white);
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    margin-top: 10px;
+    font-family: var(--font-main);
+}
+
+.btn-login:hover {
+    background-color: var(--primary-pink);
+    transform: translateY(-2px);
+}
+
+/* Rodapé do Form */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.center-footer {
+    justify-content: center; /* Centraliza quando é só um link */
+}
+
+.form-footer a {
+    color: var(--chocolate);
+    text-decoration: none;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.form-footer a:hover {
+    color: var(--primary-pink);
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Gatos */
+.cat-side {
+    width: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cat-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+.cat-right {
+    transform: scaleX(-1); 
+}
+
+@media (max-width: 900px) {
+    .cat-side { width: 150px; }
+}
+
+@media (max-width: 768px) {
+    .cat-side { display: none; }
+    .login-wrapper {
+        box-shadow: none;
+        background: transparent;
+        border: none;
+        padding: 20px 0;
+    }
+}

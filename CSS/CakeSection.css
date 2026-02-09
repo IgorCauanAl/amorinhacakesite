@@ -1,0 +1,96 @@
+.category-section { padding: 50px 0; }
+        
+        .section-title {
+            font-family: "Fredoka", sans-serif;
+            color: var(--chocolate);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+            padding-left: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 10px;
+            width: 60px; height: 4px;
+            background-color: var(--primary-pink);
+            border-radius: 2px;
+        }
+
+        /* Container de Scroll Horizontal */
+        .product-scroll {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 10px 10px 30px 10px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .product-scroll::-webkit-scrollbar { height: 8px; }
+        .product-scroll::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 4px;
+        }
+        .product-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+
+        /* Card do Produto */
+        .product-card {
+            min-width: 260px;
+            max-width: 260px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            scroll-snap-align: start;
+            border: 1px solid #eee;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-8px); }
+        
+        .card-img { height: 200px; width: 500px; overflow: hidden; }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .card-img img { transform: scale(1.1); }
+
+        .card-info {
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--chocolate);
+        }
+        .price {
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--chocolate);
+            background: transparent;
+            color: var(--chocolate);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: "Fredoka", sans-serif;
+            transition: 0.3s;
+        }
+        .add-btn:hover {
+            background: var(--chocolate);
+            color: var(--white);
+        }

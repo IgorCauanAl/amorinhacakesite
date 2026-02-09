@@ -1,0 +1,228 @@
+/* Reutilizando variáveis essenciais */
+:root {
+    --primary-pink: #d69add;
+    --soft-pink: #fdf2f8;
+    --chocolate: #4a2c2a;
+    --white: #ffffff;
+    --font-main: 'Fredoka', sans-serif;
+    --font-accent: 'Pacifico', cursive;
+}
+
+body {
+    background-color: #fafafa;
+    font-family: var(--font-main);
+    color: var(--chocolate);
+    margin: 0;
+}
+
+/* Ajustes do Header para esta página */
+.main-header { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.category-nav a.active { color: var(--primary-pink); font-weight: bold; }
+
+/* Área Principal */
+.category-content {
+    padding: 40px 0 80px;
+    min-height: 60vh;
+}
+
+/* Cabeçalho da Categoria (Título + Filtro) */
+.category-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.page-title {
+    font-family: "Fredoka", sans-serif;
+    font-size: 2.5rem;
+    color: #3e2723; /* Tom chocolate mais escuro */
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* Dropdown de Ordenação */
+.sort-wrapper {
+    position: absolute;
+    right: 0;
+    bottom: 5px; /* Alinhado com o título */
+    background-color: #8d5d46;;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.sort-wrapper select {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: "Fredoka", sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-wrapper select option {
+    background-color: #8d5d46;;
+    color: #fff;
+}
+
+/* Grid de Produtos */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Colunas como na imagem */
+    gap: 30px;
+    opacity: 0; /* Começa invisível para animação */
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Classe para ativar animação */
+.products-grid.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card do Produto */
+.cat-card {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    position: relative; /* Para o overlay funcionar */
+}
+
+.cat-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Imagem */
+.cat-img-wrapper {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cat-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+/* Informações */
+.cat-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.cat-info h3 {
+    font-size: 1rem;
+    color: #5d4037;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.cat-info .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.cat-info .unit {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: normal;
+}
+
+/* --- HOVER EFFECT (Overlay) --- */
+.hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.3); /* Fundo claro translúcido */
+    backdrop-filter: blur(2px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.cat-card:hover .hover-overlay {
+    opacity: 1;
+}
+
+/* Zoom na imagem ao fundo quando hover */
+.cat-card:hover .cat-img-wrapper img {
+    transform: scale(1.1);
+}
+
+/* Botões do Hover */
+.btn-overlay {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Botão Comprar (Olho/Link) */
+.btn-view {
+    background-color: var(--white);
+    color: var(--chocolate);
+}
+.btn-view:hover {
+    background-color: var(--chocolate);
+    color: var(--white);
+}
+
+/* Botão Carrinho */
+.btn-add-cart {
+    background-color: var(--primary-pink);
+    color: var(--white);
+}
+.btn-add-cart:hover {
+    background-color: #c48acb;
+    transform: scale(1.1);
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .category-header { margin-bottom: 60px; }
+    .sort-wrapper { 
+        position: relative; 
+        margin-top: 15px; 
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+}

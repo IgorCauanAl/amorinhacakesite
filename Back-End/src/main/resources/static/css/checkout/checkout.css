@@ -1,0 +1,389 @@
+/* Estilos Globais da Página */
+:root {
+    --primary-pink: #d69add;
+    --soft-pink: #fdf2f8;
+    --chocolate: #4a2c2a;
+    --white: #ffffff;
+    --gray-border: rgba(255, 255, 255, 0.2); /* Borda mais clara para o glassmorphism */
+    --success-green: #28a745;
+    --text-light: rgba(255, 255, 255, 0.8); /* Texto claro para o fundo escuro */
+}
+
+body {
+    background-image: url('/img/primeirobannerdocard.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Mantém o fundo fixo ao rolar */
+    font-family: 'Fredoka', sans-serif;
+    color: var(--white); /* Cor do texto padrão para branco */
+    min-height: 100vh;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+/* Header */
+.checkout-header {
+    background-color: transparent;
+    padding: 15px 0;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--gray-border); /* Linha sutil de separação */
+}
+
+.checkout-header .logo-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.checkout-header h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--white); /* Título do header em branco */
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+/* Container Principal */
+.checkout-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Card de Resumo do Pedido com Efeito Glassmorphism */
+.order-summary {
+    background: rgba(0, 0, 0, 0.3); /* Fundo escuro semitransparente */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--gray-border);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--gray-border);
+}
+
+.summary-header h2 {
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+}
+
+.item-count-badge {
+    background-color: rgba(214, 154, 221, 0.2); /* Cor de fundo do badge com transparência */
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Lista de Itens */
+.items-list {
+    padding: 10px 20px;
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--gray-border);
+}
+.checkout-item:last-child {
+    border-bottom: none;
+}
+
+.item-image-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.item-image {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.qty-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--primary-pink);
+    color: var(--white);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 2px solid var(--white);
+}
+
+.item-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.item-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: var(--white);
+}
+
+.item-category {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin: 0;
+}
+
+.item-pricing {
+    text-align: right;
+}
+
+.unit-price {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    display: block;
+}
+
+.total-item-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+/* Mensagem de Carrinho Vazio */
+.empty-cart-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+}
+.empty-cart-message i {
+    font-size: 3rem;
+    color: var(--primary-pink);
+    margin-bottom: 15px;
+}
+.empty-cart-message .btn-secondary {
+    margin-top: 20px;
+    padding: 10px 25px;
+    border-radius: 25px;
+    background-color: var(--primary-pink);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Rodapé do Pedido */
+.order-footer {
+    background-color: rgba(0, 0, 0, 0.2); /* Fundo do rodapé com transparência */
+    padding: 20px;
+    border-top: 1px solid var(--gray-border);
+}
+
+.order-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.order-row.total-row {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-confirm {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: var(--success-green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-confirm:hover {
+    background-color: #218838;
+    transform: scale(1.02);
+}
+
+.btn-confirm:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Estilos do Modal com Glassmorphism */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: rgba(40, 40, 40, 0.6); /* Fundo do modal com transparência */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--gray-border);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    color: var(--white);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+}
+.close-modal-btn:hover {
+    color: var(--white);
+}
+
+.payment-method-pix {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: rgba(214, 154, 221, 0.1); /* Fundo da área PIX com transparência */
+    border-radius: 10px;
+}
+
+.qr-code-container {
+    margin-bottom: 20px;
+    background: white; /* Fundo branco para o QR code ser legível */
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.desktop-notice {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.pix-key-container p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.pix-key-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--gray-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.pix-key-input input {
+    flex-grow: 1;
+    border: none;
+    padding: 10px;
+    font-size: 0.9rem;
+    background: transparent;
+    color: var(--white);
+    outline: none;
+}
+
+#copyPixKeyBtn {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#copyPixKeyBtn:hover {
+    background-color: #c48acb;
+}
+
+.payment-actions {
+    margin-top: 20px;
+}
+
+.btn-finish-cash {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: var(--chocolate);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-finish-cash:hover {
+    background-color: #331e1d;
+}
+
+.future-payments {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 20px;
+}

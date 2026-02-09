@@ -1,0 +1,378 @@
+.main-header {
+    background-color: transparent;
+    padding: 15px 0;
+    box-shadow: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- ESTADO CONDENSADO (SCROLLED) --- */
+.main-header.scrolled {
+    background-color: transparent;
+    border-bottom: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    position: fixed;
+    padding: 5px 0;
+    color: var(--white);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.4s ease;
+}
+
+/* Logo */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-area a {
+    text-decoration: none;
+}
+
+.logo-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 2rem;
+    color: var(--white);
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    transition: opacity 0.3s ease, width 0.3s ease, font-size 0.3s ease;
+    white-space: nowrap;
+}
+
+#logo {
+    height: 5em;
+    width: auto;
+    object-fit: cover;
+    border-radius: 3em;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.4));
+    transition: all 0.4s ease;
+
+}
+
+.main-header.scrolled #logo {
+    height: 2.5em; /* Altura reduzida no scroll */
+}
+
+.main-header.scrolled .logo-text {
+    opacity: 0;
+    width: 0;
+    font-size: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Barra de Busca */
+.search-bar {
+    position: relative;
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    outline: none;
+    font-family: "Fredoka", sans-serif;
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.search-bar input::placeholder { color: rgba(255, 255, 255, 0.8); }
+
+.search-bar input:focus {
+    border-color: var(--primary-pink);
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--chocolate);
+}
+
+.search-bar button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.search-bar input:focus + button { color: var(--primary-pink); }
+
+/* Ícones do Header */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    color: var(--white);
+    position: relative;
+    text-decoration: none;
+    transition: transform 0.3s, color 0.3s, background-color 0.3s;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.main-header.scrolled .icon-link {
+    text-shadow: none;
+}
+
+.main-header.scrolled .icon-link span:not(.badge) {
+    display: none;
+}
+
+.icon-link:hover {
+    color: var(--primary-pink);
+    transform: translateY(-2px);
+}
+
+.icon-link i { font-size: 1.6rem; }
+
+/* Estilo unificado para botões de ícone (Login e Carrinho) */
+.login-button,
+.icon-button {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.login-button:hover,
+.icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--white); /* Mantém a cor branca no hover */
+}
+
+/* Remove o fundo no modo scrolled */
+.main-header.scrolled .login-button,
+.main-header.scrolled .icon-button {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+}
+
+.main-header.scrolled .login-button:hover,
+.main-header.scrolled .icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--primary-pink);
+    color: var(--white);
+    font-size: 0.75rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    border: 2px solid var(--white);
+}
+
+/* Ajuste específico para o badge dentro do botão com fundo */
+.icon-button .badge {
+    right: 5px;
+    top: 0;
+}
+
+/* Botão de Logout */
+.logout-form {
+    margin: 0;
+}
+
+.logout-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 25px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.main-header.scrolled .logout-button {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+}
+
+
+/* Submenu - Estado Inicial (No Banner) */
+.category-nav {
+    /* Efeito Glassmorphism no Banner */
+    background-color: rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+
+    padding: 10px 0;
+    position: absolute;
+    top: 6.5em;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Submenu - Estado Rolado (Scrolled) */
+.category-nav.scrolled-nav {
+    position: fixed;
+    top: 55px;
+
+    background-color: rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    list-style: none;
+    padding: 10px 25px;
+    margin: 0;
+    transition: all 0.4s ease;
+}
+
+.category-nav.scrolled-nav .nav-list {
+    padding: 8px 0;
+    gap: 25px;
+}
+
+.nav-list a {
+    font-weight: 600;
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.category-nav.scrolled-nav .nav-list a {
+    font-size: 0.85rem;
+    padding: 5px 15px;
+    opacity: 0.8;
+}
+
+.category-nav.scrolled-nav .nav-list a:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--primary-pink);
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Dropdown de Busca */
+#searchDropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1); /* Fundo de vidro */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.main-header.scrolled #searchDropdown {
+    width: 300px;
+    left: auto;
+    right: 0;
+}
+
+#searchDropdown ul {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+}
+
+#searchDropdown li a {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--white); /* Cor do texto para branco */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4); /* Sombra no texto para legibilidade */
+}
+
+#searchDropdown li a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Destaque mais claro */
+}
+
+.search-item-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.search-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-item-name {
+    font-weight: 600;
+}
+
+.search-item-price {
+    font-size: 0.9rem;
+    color: var(--primary-pink);
+    font-weight: bold;
+}
+
+.empty-msg, .error-msg {
+    text-align: center;
+    padding: 20px;
+    color: var(--white);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}

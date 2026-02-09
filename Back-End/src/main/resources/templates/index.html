@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confeitaria Amorinha | Bolos Artesanais</title>
+    <link rel="icon" th:href="@{/img/favicon.svg}" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/page_principal/Banner.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/CakeSection.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/ContactSection.css}">
+    <link rel="stylesheet" th:href="@{/css/GeneralCSS.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/Menu.css}">
+    <link rel="stylesheet" th:href="@{/css/page_principal/cart.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div th:replace="~{fragments/menu :: menu}"></div>
+    <div th:replace="~{fragments/menu :: submenu}"></div>
+
+    <!-- HTML: BANNER PRINCIPAL-->
+    <section class="hero-banner">
+        <div class="carousel-container">
+
+            <!-- Slide 1 -->
+            <div class="slide active" th:if="${!cakes.isEmpty()}">
+                <div class="slide-content">
+                    <div class="cat-mascot">
+                        <!-- Usando o SVG original com cores -->
+                        <svg viewBox="0 0 300 300" class="cat-svg">
+                            <use href="#cat-mascot-svg" />
+                        </svg>
+                    </div>
+                    <div class="cake-promo">
+                        <img th:src="@{'/uploads/' + ${cakes[0].photoPath}}" alt="Bolo em destaque" class="cake-img">
+                        <div class="text-promo">
+                            <h2 th:text="${cakes[0].name}">Bolo de Destaque</h2>
+                            <p>O sabor inesquecível para momentos doces.</p>
+                            <a th:href="@{'/product/' + ${cakes[0].id}}"class="btn-buy">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" th:if="${cakes.size() > 1}">
+                <div class="slide-content">
+                    <div class="cat-mascot">
+                        <!-- Usando o SVG original com cores -->
+                        <svg viewBox="0 0 300 300" class="cat-svg">
+                            <use href="#cat-mascot-svg" />
+                        </svg>
+                    </div>
+                    <div class="cake-promo">
+                        <img th:src="@{'/uploads/' + ${cakes[1].photoPath}}" alt="Bolo em destaque" class="cake-img">
+                        <div class="text-promo">
+                            <h2 th:text="${cakes[1].name}">Bolo de Destaque</h2>
+                            <p>Dupla camada de recheio trufado.</p>
+                            <a th:href="@{'/product/' + ${cakes[1].id}}" class="btn-buy">Eu Quero!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" th:if="${cakes.size() > 2}">
+                <div class="slide-content">
+                    <div class="cat-mascot">
+                        <!-- Usando o SVG original com cores -->
+                        <svg viewBox="0 0 300 300" class="cat-svg">
+                            <use href="#cat-mascot-svg" />
+                        </svg>
+                    </div>
+                    <div class="cake-promo">
+                        <img th:src="@{'/uploads/' + ${cakes[2].photoPath}}" alt="Bolo em destaque" class="cake-img">
+                        <div class="text-promo">
+                            <h2 th:text="${cakes[2].name}">Bolo de Destaque</h2>
+                            <p>A leveza do chantilly com frutas selecionadas.</p>
+                            <a th:href="@{'/product/' + ${cakes[2].id}}" class="btn-buy">Encomendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles do Carrossel -->
+            <button class="prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="next-btn" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- WRAPPER ÚNICO PARA O FUNDO DOS BOLOS -->
+    <div class="cakes-background-wrapper">
+
+        <!-- ==========================================================================
+             HTML: SEÇÃO DOS BOLOS (Destaques)
+             ========================================================================== -->
+        <section class="category-section" id="destaques">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <svg viewBox="0 0 300 300" class="cat-svg-title left">
+                        <use href="#cat-mascot-svg" />
+                    </svg>
+                    <h2 class="section-title">Bolos em Destaque</h2>
+                    <svg viewBox="0 0 300 300" class="cat-svg-title right">
+                        <use href="#cat-mascot-svg" />
+                    </svg>
+                </div>
+                <div class="product-scroll">
+                    <div th:each="cake : ${cakes}" class="product-card" th:data-cake-id="${cake.id}">
+                        <img class="card-img" th:src="@{'/uploads/' + ${cake.photoPath}}" th:alt="${cake.name}">
+                        <a th:href="@{'/product/' + ${cake.id}}" class="quick-view-btn">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <div class="card-info">
+                            <h3 th:text="${cake.name}">Bolo</h3>
+                            <p class="price" th:text="'R$ ' + ${#numbers.formatDecimal(cake.price, 0, 'COMMA', 2, 'POINT')}"></p>
+                            <a th:href="@{/sale/cake/{id}(id=${cake.id})}" class="btn-add-cart-main">Adicionar ao carrinho</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             HTML: SEÇÃO DOS BOLOS DE ANIVERSÁRIO
+             ========================================================================== -->
+        <section class="category-section" id="aniversario">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <svg viewBox="0 0 300 300" class="cat-svg-title left">
+                        <use href="#cat-mascot-svg" />
+                    </svg>
+                    <h2 class="section-title">Bolos de Aniversário</h2>
+                    <svg viewBox="0 0 300 300" class="cat-svg-title right">
+                        <use href="#cat-mascot-svg" />
+                    </svg>
+                </div>
+                <div class="product-scroll">
+                    <div th:each="cake : ${anniversaryCakes}" class="product-card" th:data-cake-id="${cake.id}">
+                        <img class="card-img" th:src="@{'/uploads/' + ${cake.photoPath}}" th:alt="${cake.name}">
+                        <a th:href="@{'/product/' + ${cake.id}}" class="quick-view-btn">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <div class="card-info">
+                            <h3 th:text="${cake.name}">Bolo</h3>
+                            <p class="price" th:text="'R$ ' + ${#numbers.formatDecimal(cake.price, 0, 'COMMA', 2, 'POINT')}"></p>
+                            <a th:href="@{/sale/cake/{id}(id=${cake.id})}" class="btn-add-cart-main">Adicionar ao carrinho</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             HTML: SEÇÃO DOS MINI BOLOS
+             ========================================================================== -->
+        <section class="category-section" id="mini-bolos">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <svg viewBox="0 0 300 300" class="cat-svg-title left">
+                        <use href="#cat-mascot-svg" />
+                    </svg>
+                    <h2 class="section-title">Mini Bolos</h2>
+                    <svg viewBox="0 0 300 300" class="cat-svg-title right">
+                        <use href="#cat-mascot-svg" />
+                    </svg>
+                </div>
+                <div class="product-scroll">
+                    <div th:each="cake : ${miniCakes}" class="product-card" th:data-cake-id="${cake.id}">
+                        <img class="card-img" th:src="@{'/uploads/' + ${cake.photoPath}}" th:alt="${cake.name}">
+                        <a th:href="@{'/product/' + ${cake.id}}" class="quick-view-btn">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <div class="card-info">
+                            <h3 th:text="${cake.name}">Bolo</h3>
+                            <p class="price" th:text="'R$ ' + ${#numbers.formatDecimal(cake.price, 0, 'COMMA', 2, 'POINT')}"></p>
+                            <a th:href="@{'/product/' + ${cake.id}}" class="btn-add-cart-main">Adicionar ao carrinho</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div> <!-- Fim do cakes-background-wrapper -->
+
+
+    <!-- ==========================================================================
+         HTML: SEÇÃO DE CONTATO
+         ========================================================================== -->
+    <section class="contact-banner">
+        <div class="container contact-flex">
+            <div class="contact-info" style="padding-left: 50px;">
+                <h2>Dúvidas? Fale com a confeiteira!</h2>
+                <p>Personalize seu pedido ou tire dúvidas sobre sabores e decorações exclusivas.</p>
+                <a href="#" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> (73) 8255-9852
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Definição dos SVGs -->
+    <svg style="display: none;">
+        <symbol id="cat-mascot-svg" viewBox="0 0 300 300">
+            <defs><style>.cat-body-fill{fill:#d69add;}.cat-stroke{fill:none;stroke:#4a2c2a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}.cat-dark{fill:#7a4680;}.apron-fill{fill:#ffffff;}.cheek-fill{fill:#ffb7d5;opacity:0.6;}</style></defs>
+            <path d="M230,150 Q260,130 250,180" class="cat-stroke" stroke-width="5" fill="#d69add" />
+            <g transform="translate(235, 140) rotate(10)"><path d="M0,0 Q15,-10 15,10 Q15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><path d="M0,0 Q-15,-10 -15,10 Q-15,30 0,20 Z" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="#ffffff" stroke="#4a2c2a" stroke-width="3"/></g>
+            <ellipse cx="230" cy="150" rx="15" ry="20" class="cat-dark" opacity="0.8"/>
+            <path d="M70,250 L70,265 Q70,275 85,275 Q100,275 100,265 L100,255 L200,255 L200,265 Q200,275 215,275 Q230,275 230,265 L230,250 Q250,240 250,150 Q250,80 210,80 Q210,35 190,35 Q170,35 170,80 L130,80 Q130,35 110,35 Q90,35 90,80 Q50,80 50,150 Q50,240 70,250 Z" class="cat-body-fill" stroke="#4a2c2a" stroke-width="5"/>
+            <path d="M135,80 L135,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M150,80 L150,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/><path d="M165,80 L165,95" class="cat-stroke" stroke-width="6" stroke="#7a4680"/>
+            <circle cx="110" cy="130" r="8" fill="#4a2c2a"/><circle cx="113" cy="127" r="2.5" fill="#fff"/><circle cx="190" cy="130" r="8" fill="#4a2c2a"/><circle cx="193" cy="127" r="2.5" fill="#fff"/>
+            <path d="M135,135 Q150,145 165,135" class="cat-stroke" stroke-width="3" fill="none"/>
+            <ellipse cx="90" cy="145" rx="10" ry="7" class="cheek-fill"/><ellipse cx="210" cy="145" rx="10" ry="7" class="cheek-fill"/>
+            <line x1="60" y1="130" x2="30" y2="125" class="cat-stroke" stroke-width="3"/><line x1="60" y1="140" x2="30" y2="145" class="cat-stroke" stroke-width="3"/>
+            <line x1="240" y1="130" x2="270" y2="125" class="cat-stroke" stroke-width="3"/><line x1="240" y1="140" x2="270" y2="145" class="cat-stroke" stroke-width="3"/>
+            <path d="M50,170 Q150,185 250,170" class="cat-stroke" stroke-width="5" fill="none"/>
+            <path d="M70,175 Q150,190 230,175 L225,240 Q150,250 75,240 Z" class="apron-fill" stroke="#4a2c2a" stroke-width="4"/>
+            <path d="M100,190 L100,210" class="cat-stroke" stroke-width="3"/><path d="M200,190 L200,210" class="cat-stroke" stroke-width="3"/>
+            <path d="M180,165 Q200,190 210,170" class="cat-stroke" stroke-width="5" fill="#d69add" stroke-linecap="round"/>
+            <g class="waving-arm"><path d="M45,130 Q10,90 30,70 Q50,60 65,100" fill="#d69add" stroke="#4a2c2a" stroke-width="5" stroke-linecap="round"/></g>
+        </symbol>
+    </svg>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/page_principal/PagePrincipal.js}"></script>
+    <script th:src="@{/js/cart/cart.js}"></script>
+    <script th:src="@{/js/search/search.js}"></script>
+</body>
+</html>

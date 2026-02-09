@@ -1,0 +1,182 @@
+body {
+    background-color: var(--soft-pink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thank-you-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.content-wrapper {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(74, 44, 42, 0.1);
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 2px dashed #f0dcec;
+}
+
+/* Coluna da Esquerda (Texto) */
+.message-col {
+    flex: 1.2;
+}
+
+.success-header {
+    margin-bottom: 30px;
+}
+
+.success-icon {
+    font-size: 3.5rem;
+    color: #2ecc71;
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: bounceIn 0.8s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.message-col h1 {
+    font-family: "Fredoka", sans-serif;
+    color: var(--chocolate);
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 1.1rem;
+}
+
+/* Alerta do WhatsApp */
+.whatsapp-alert {
+    background-color: #e8f5e9; /* Verde bem claro */
+    border-left: 5px solid #25D366;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    color: #2e7d32;
+}
+
+.whatsapp-alert i {
+    font-size: 2rem;
+}
+
+.whatsapp-alert p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Resumo do Pedido (Mini) */
+.order-summary-box {
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.order-summary-box h3 {
+    font-size: 1rem;
+    color: var(--chocolate);
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 5px;
+}
+
+.final-list {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+/* Item da lista final */
+.final-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.final-total {
+    text-align: right;
+    font-weight: bold;
+    color: var(--primary-pink);
+    font-size: 1.1rem;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* Volte Sempre */
+.come-back {
+    font-family: "Fredoka", sans-serif;
+    color: var(--primary-pink);
+    margin-bottom: 20px;
+}
+
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--chocolate);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-home:hover {
+    background-color: var(--primary-pink);
+    transform: translateY(-3px);
+}
+
+/* Coluna da Direita (Gato) */
+.mascot-col {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+}
+
+.cat-happy-svg {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column-reverse; /* Gato em cima ou embaixo? Vamos deixar embaixo */
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .whatsapp-alert { text-align: left; }
+    
+    .final-item { text-align: left; }
+    
+    .mascot-col {
+        width: 200px;
+        margin-bottom: 20px;
+    }
+}
